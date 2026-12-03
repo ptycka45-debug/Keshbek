@@ -416,7 +416,6 @@
     }
     .cat-edit-row.selected .custom-check { background: var(--plum); border-color: var(--plum); }
 
-    /* Мини-бейджи других банков прямо на плашке категории */
     .other-banks-mini {
       display: flex;
       flex-wrap: wrap;
@@ -1802,7 +1801,6 @@
               const val = Number(bRates[cat.id] || 0);
               const isOn = val > 0;
 
-              // Собираем другие банки, у которых эта категория уже выбрана в этом месяце
               const otherSelected = state.banks
                 .filter(ob => ob.id !== curBank.id && Number(mRates[ob.id]?.[cat.id] || 0) > 0)
                 .map(ob => ({ bank: ob, pct: Number(mRates[ob.id][cat.id]) }))
@@ -2143,7 +2141,7 @@
       showToast(`База обновлена (${state.mccList.length} кодов)`);
     });
 
-    /* --- 4. ВКЛАДКА «ШПАРГАЛКА» (3:4) --- */
+    /* --- 4. ВКЛАДКА «ШПАРГАЛКА» (3:4 С КРУПНЫМ АДАПТИВНЫМ ШРИФТОМ) --- */
     function renderPosterTab(root) {
       const p = state.poster;
       const banksOpen = Boolean(p.banksOpen);
@@ -2166,10 +2164,11 @@
           </div>
 
           <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0;">
-            <span style="font-size:14px;font-weight:700;">Колонок на картинке:</span>
+            <span style="font-size:14px;font-weight:700;">Колонок:</span>
             <div style="display:flex;gap:6px;">
-              <button class="mini-pill ${p.cols === 3 ? 'on' : ''}" onclick="setPosterField('cols',3)" type="button">3 колонки</button>
-              <button class="mini-pill ${p.cols === 4 ? 'on' : ''}" onclick="setPosterField('cols',4)" type="button">4 колонки</button>
+              <button class="mini-pill ${p.cols === 2 ? 'on' : ''}" onclick="setPosterField('cols',2)" type="button">2 кол.</button>
+              <button class="mini-pill ${p.cols === 3 ? 'on' : ''}" onclick="setPosterField('cols',3)" type="button">3 кол.</button>
+              <button class="mini-pill ${p.cols === 4 ? 'on' : ''}" onclick="setPosterField('cols',4)" type="button">4 кол.</button>
             </div>
           </div>
 
@@ -2326,7 +2325,7 @@
       showToast(slot === 'son' ? 'Загружен пресет «Для сына»' : 'Загружен пресет «Мой экран»');
     };
 
-    /* ================= ОТРИСОВКА КАРТИНКИ 3:4 ================= */
+    /* ================= ОТРИСОВКА КАРТИНКИ 3:4 С КРУПНЫМ ШРИФТОМ ================= */
     function roundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -2471,7 +2470,7 @@
       const monthWord = formatMonthTitle(state.month).split(' ')[0].toUpperCase();
       ctx.textAlign = 'center';
       ctx.fillStyle = theme.title;
-      ctx.font = '900 72px sans-serif';
+      ctx.font = '900 76px sans-serif';
       ctx.fillText(`КЭШБЭК НА ${monthWord}`, W / 2, 96);
 
       const blocks = [];
@@ -2497,18 +2496,18 @@
 
       if (!blocks.length) {
         ctx.fillStyle = theme.title;
-        ctx.font = '700 38px sans-serif';
+        ctx.font = '700 40px sans-serif';
         ctx.fillText('Нет выбранных категорий для отображения', W / 2, H / 2);
       } else {
         const cols = p.cols || 3;
-        const padX = 32;
-        const gapX = 22;
-        const gapY = 58;
+        const padX = cols === 4 ? 22 : 28;
+        const gapX = cols === 4 ? 16 : 22;
+        const gapY = 56;
         const cardW = (W - padX * 2 - gapX * (cols - 1)) / cols;
         const rowCount = Math.ceil(blocks.length / cols);
-        const topStart = 185;
-        const availH = H - topStart - 30;
-        const cardH = Math.min(660, (availH - gapY * (rowCount - 1)) / rowCount);
+        const topStart = 182;
+        const availH = H - topStart - 24;
+        const cardH = Math.min(720, (availH - gapY * (rowCount - 1)) / rowCount);
 
         blocks.forEach((blk, idx) => {
           const col = idx % cols;
@@ -2520,12 +2519,12 @@
           ctx.shadowColor = 'rgba(0,0,0,0.22)';
           ctx.shadowBlur = 18;
           ctx.shadowOffsetY = 8;
-          roundRect(ctx, x, y, cardW, cardH, 30);
+          roundRect(ctx, x, y, cardW, cardH, 28);
           ctx.fillStyle = theme.card;
           ctx.fill();
           ctx.restore();
 
-          const badgeR = 40;
+          const badgeR = cols === 4 ? 36 : 42;
           if (blk.type === 'bank') {
             drawCanvasBankBadge(ctx, x + cardW / 2, y, badgeR, blk.bank);
           } else {
@@ -2537,7 +2536,7 @@
             ctx.arc(x + cardW / 2, y, badgeR, 0, Math.PI * 2);
             ctx.fillStyle = blk.cat.color || theme.accent;
             ctx.fill();
-            ctx.font = '38px sans-serif';
+            ctx.font = '40px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(blk.cat.emoji, x + cardW / 2, y + 2);
@@ -2546,50 +2545,65 @@
           ctx.fillStyle = theme.text;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
-          const titleSize = cols === 4 ? 28 : 34;
+          const titleSize = cols === 4 ? 32 : (cols === 3 ? 38 : 44);
           ctx.font = `900 ${titleSize}px sans-serif`;
-          const titleLines = wrapLines(ctx, blk.title, cardW - 22, 2);
-          let curY = y + 76;
+          const titleLines = wrapLines(ctx, blk.title, cardW - 18, 2);
+          let curY = y + badgeR + titleSize + 6;
           titleLines.forEach((ln, li) => {
             ctx.fillText(ln, x + cardW / 2, curY + li * (titleSize + 4));
           });
           curY += titleLines.length * (titleSize + 4) + 12;
 
-          const bodyAvailH = cardH - (curY - y) - 16;
+          /* Адаптивный масштаб шрифта под количество строк в этой конкретной карточке */
+          const bodyAvailH = cardH - (curY - y) - 14;
           const count = blk.rows.length;
-          const rowStep = Math.min(104, Math.max(66, bodyAvailH / Math.max(1, count)));
+          const rowStep = Math.max(68, bodyAvailH / Math.max(1, count));
           const maxVisible = Math.max(1, Math.floor(bodyAvailH / rowStep));
 
-          const boxS = cols === 4 ? 50 : 60;
-          const pctFont = cols === 4 ? 30 : 36;
-          const lblFont = cols === 4 ? 19 : 23;
+          const isCompact = rowStep < 86;
+          const isSpacious = rowStep >= 120;
+
+          const sidePad = cols === 4 ? 12 : 16;
+          const boxS = isCompact
+            ? (cols === 4 ? 44 : 52)
+            : (isSpacious ? (cols === 4 ? 58 : 68) : (cols === 4 ? 52 : 60));
+
+          const pctFont = isCompact
+            ? (cols === 4 ? 32 : 38)
+            : (isSpacious ? (cols === 4 ? 46 : 54) : (cols === 4 ? 38 : 44));
+
+          const lblFont = isCompact
+            ? (cols === 4 ? 22 : 25)
+            : (isSpacious ? (cols === 4 ? 28 : 33) : (cols === 4 ? 25 : 29));
 
           for (let rIdx = 0; rIdx < Math.min(count, maxVisible); rIdx++) {
             const item = blk.rows[rIdx];
             const iy = curY + rIdx * rowStep;
 
-            roundRect(ctx, x + 16, iy, boxS, boxS, 16);
+            roundRect(ctx, x + sidePad, iy, boxS, boxS, 14);
             ctx.fillStyle = item.color || theme.accent;
             ctx.fill();
 
-            ctx.font = `${cols === 4 ? 26 : 32}px sans-serif`;
+            ctx.font = `${Math.round(boxS * 0.56)}px sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(item.icon, x + 16 + boxS / 2, iy + boxS / 2 + 1);
+            ctx.fillText(item.icon, x + sidePad + boxS / 2, iy + boxS / 2 + 1);
 
-            const textX = x + 16 + boxS + 14;
-            const maxTextW = cardW - (boxS + 40);
+            const textX = x + sidePad + boxS + 11;
+            const maxTextW = cardW - (sidePad + boxS + 20);
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
             ctx.fillStyle = theme.text;
             ctx.font = `900 ${pctFont}px sans-serif`;
-            ctx.fillText(`${item.pct}%`, textX, iy + Math.round(pctFont * 0.85));
+            const pctBaseY = iy + Math.round(pctFont * 0.84);
+            ctx.fillText(`${item.pct}%`, textX, pctBaseY);
 
             ctx.font = `700 ${lblFont}px sans-serif`;
-            ctx.globalAlpha = 0.88;
-            const subLines = wrapLines(ctx, item.label, maxTextW, 2);
+            ctx.globalAlpha = 0.92;
+            const maxSubLines = isCompact ? 1 : 2;
+            const subLines = wrapLines(ctx, item.label, maxTextW, maxSubLines);
             subLines.forEach((sl, si) => {
-              ctx.fillText(sl, textX, iy + Math.round(pctFont * 0.85) + lblFont + 3 + si * (lblFont + 2));
+              ctx.fillText(sl, textX, pctBaseY + lblFont + 3 + si * (lblFont + 2));
             });
             ctx.globalAlpha = 1;
           }
