@@ -35,14 +35,13 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-    button, input, select { font-family: inherit; }
+    button, input, select, textarea { font-family: inherit; }
     .app-wrap {
       max-width: 560px;
       margin: 0 auto;
       padding-bottom: 96px;
       min-height: 100vh;
     }
-    /* Шапка */
     .header {
       background: linear-gradient(135deg, #472241 0%, #32162E 100%);
       color: #FFF8F0;
@@ -106,7 +105,6 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.25);
     }
     .btn-install.visible { display: inline-flex; }
-    .btn-install:active { transform: scale(0.96); }
     .month-select {
       background: rgba(255, 248, 240, 0.14);
       color: #FFF8F0;
@@ -131,9 +129,7 @@
       cursor: pointer;
       font-size: 18px;
     }
-    .icon-btn:active { transform: scale(0.95); }
 
-    /* Контент */
     .content { padding: 14px; }
     .segmented {
       display: grid;
@@ -153,7 +149,6 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
     }
     .seg-btn.active {
       background: var(--plum);
@@ -164,7 +159,7 @@
     .search-row {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .search-input {
       flex: 1;
@@ -195,7 +190,6 @@
       border-color: var(--plum);
     }
 
-    /* Карточки */
     .card {
       background: var(--card-ivory);
       border: 1.5px solid var(--border-warm);
@@ -226,20 +220,9 @@
       font-size: 20px;
       flex-shrink: 0;
     }
-    .cat-name {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--plum-text);
-    }
-    .cat-note {
-      font-size: 13px;
-      color: var(--plum-muted);
-    }
-    .badges-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .cat-name { font-size: 17px; font-weight: 800; color: var(--plum-text); }
+    .cat-note { font-size: 13px; color: var(--plum-muted); }
+    .badges-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
     .bank-chip {
       display: inline-flex;
       align-items: center;
@@ -265,16 +248,9 @@
       font-size: 14px;
       font-weight: 800;
     }
-    .bank-chip.top .chip-pct {
-      background: var(--terracotta);
-    }
-    .empty-hint {
-      font-size: 14px;
-      color: var(--plum-muted);
-      font-style: italic;
-    }
+    .bank-chip.top .chip-pct { background: var(--terracotta); }
+    .empty-hint { font-size: 14px; color: var(--plum-muted); font-style: italic; }
 
-    /* Вид по банкам */
     .bank-card-head {
       display: flex;
       align-items: center;
@@ -284,10 +260,7 @@
       margin-bottom: 10px;
       border-bottom: 1.5px solid #EAD0BC;
     }
-    .bank-card-title {
-      font-size: 18px;
-      font-weight: 800;
-    }
+    .bank-card-title { font-size: 18px; font-weight: 800; }
     .bank-limit-tag {
       font-size: 12px;
       font-weight: 700;
@@ -309,7 +282,7 @@
     }
     .bank-cat-row:last-child { margin-bottom: 0; }
 
-    /* Вкладка настройки категорий */
+    /* Настройка категорий */
     .bank-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -336,12 +309,7 @@
       color: #FFF8F0;
       box-shadow: 0 4px 12px rgba(61, 30, 56, 0.25);
     }
-    .bank-tile-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-    }
+    .bank-tile-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .bank-tile-name {
       font-size: 14px;
       font-weight: 700;
@@ -357,17 +325,9 @@
       border-radius: 8px;
       flex-shrink: 0;
     }
-    .bank-tile.active .bank-tile-count {
-      background: rgba(255, 248, 240, 0.22);
-      color: #FFF8F0;
-    }
+    .bank-tile.active .bank-tile-count { background: rgba(255, 248, 240, 0.22); color: #FFF8F0; }
 
-    .toolbar-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .action-btn {
       flex: 1;
       min-width: 100px;
@@ -381,12 +341,7 @@
       cursor: pointer;
       text-align: center;
     }
-    .action-btn.primary {
-      background: var(--plum);
-      color: #FFF8F0;
-      border-color: var(--plum);
-    }
-    .action-btn:active { transform: scale(0.98); }
+    .action-btn.primary { background: var(--plum); color: #FFF8F0; border-color: var(--plum); }
 
     .cat-edit-row {
       display: flex;
@@ -399,18 +354,8 @@
       padding: 10px 12px;
       margin-bottom: 8px;
     }
-    .cat-edit-row.selected {
-      border-color: var(--plum);
-      background: #FFFDFB;
-    }
-    .check-area {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
+    .cat-edit-row.selected { border-color: var(--plum); background: #FFFDFB; }
+    .check-area { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; }
     .custom-check {
       width: 24px; height: 24px;
       border-radius: 8px;
@@ -423,16 +368,8 @@
       flex-shrink: 0;
       background: #FFF;
     }
-    .cat-edit-row.selected .custom-check {
-      background: var(--plum);
-      border-color: var(--plum);
-    }
-    .pct-box {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
+    .cat-edit-row.selected .custom-check { background: var(--plum); border-color: var(--plum); }
+    .pct-box { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .pct-input {
       width: 64px;
       padding: 7px 6px;
@@ -446,18 +383,8 @@
     }
 
     /* Вкладка Шпаргалка */
-    .preset-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
-    }
+    .preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .theme-chip {
       border: 2px solid var(--border-warm);
       border-radius: 12px;
@@ -469,15 +396,8 @@
       background: var(--card-cream);
       color: var(--plum-text);
     }
-    .theme-chip.active {
-      border-color: var(--plum);
-      box-shadow: 0 0 0 2px var(--plum);
-    }
-    .accordion-box {
-      border-top: 1px solid #EAD0BC;
-      margin-top: 10px;
-      padding-top: 8px;
-    }
+    .theme-chip.active { border-color: var(--plum); box-shadow: 0 0 0 2px var(--plum); }
+    .accordion-box { border-top: 1px solid #EAD0BC; margin-top: 10px; padding-top: 8px; }
     .accordion-head {
       display: flex;
       align-items: center;
@@ -492,19 +412,9 @@
       cursor: pointer;
       text-align: left;
     }
-    .accordion-body {
-      display: none;
-      padding-top: 6px;
-    }
-    .accordion-body.open {
-      display: block;
-    }
-    .check-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
+    .accordion-body { display: none; padding-top: 6px; }
+    .accordion-body.open { display: block; }
+    .check-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .mini-pill {
       padding: 7px 11px;
       border-radius: 11px;
@@ -514,19 +424,10 @@
       background: var(--card-cream);
       color: var(--plum-muted);
       cursor: pointer;
+      white-space: nowrap;
     }
-    .mini-pill.on {
-      background: var(--plum);
-      border-color: var(--plum);
-      color: #FFF8F0;
-    }
-    .preview-box {
-      background: #231220;
-      border-radius: 20px;
-      padding: 10px;
-      margin: 12px 0;
-      text-align: center;
-    }
+    .mini-pill.on { background: var(--plum); border-color: var(--plum); color: #FFF8F0; }
+    .preview-box { background: #231220; border-radius: 20px; padding: 10px; margin: 12px 0; text-align: center; }
     .preview-img {
       width: 100%;
       max-width: 440px;
@@ -549,6 +450,8 @@
       letter-spacing: 0.5px;
       flex-shrink: 0;
     }
+    .mcc-badge.excl { background: #991B1B; }
+    .mcc-badge.cond { background: #B45309; }
     .mcc-cat-pill {
       display: inline-flex;
       align-items: center;
@@ -560,11 +463,28 @@
       padding: 3px 9px;
       border-radius: 9px;
       margin-top: 4px;
+      margin-right: 4px;
     }
-    .mcc-examples {
+    .mcc-cat-pill.excl { background: #FEE2E2; color: #991B1B; }
+    .mcc-cat-pill.cond { background: #FEF3C7; color: #92400E; }
+    .mcc-examples { font-size: 13px; color: var(--plum-muted); margin-top: 6px; }
+    .mcc-filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .mcc-filter-bar::-webkit-scrollbar { display: none; }
+    .bank-rule-banner {
+      background: #F3DFCE;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 10px 12px;
       font-size: 13px;
-      color: var(--plum-muted);
-      margin-top: 6px;
+      color: var(--plum-text);
+      margin-bottom: 10px;
     }
 
     /* Нижняя навигация */
@@ -595,13 +515,10 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .nav-btn.active {
-      background: var(--plum);
-      color: #FFF8F0;
-    }
+    .nav-btn.active { background: var(--plum); color: #FFF8F0; }
     .nav-ico { font-size: 18px; line-height: 1; }
 
-    /* Модальные окна */
+    /* Модалки */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -624,20 +541,10 @@
       padding: 18px 16px;
       box-shadow: 0 12px 32px rgba(0,0,0,0.35);
     }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .modal-title { font-size: 19px; font-weight: 800; }
-    .form-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-    .form-row input, .form-row select {
+    .form-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .form-row input, .form-row select, .form-row textarea {
       min-width: 0;
       padding: 10px 11px;
       border-radius: 12px;
@@ -794,23 +701,42 @@
     </div>
   </div>
 
-  <!-- Модалка добавления MCC -->
+  <!-- Модалка добавления и импорта MCC -->
   <div id="mccModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">Добавить свой MCC-код</div>
+        <div class="modal-title">Добавить или импортировать MCC</div>
         <button class="mini-icon-btn" onclick="closeModal('mccModal')" type="button">✕</button>
       </div>
+
+      <div style="font-weight:800;font-size:15px;margin-bottom:8px;">1. Один код вручную:</div>
       <div class="form-row">
-        <input id="mccCodeIn" type="text" inputmode="numeric" maxlength="4" placeholder="Код (напр. 5411)" style="width:120px;" />
-        <input id="mccTitleIn" type="text" placeholder="Название (напр. Супермаркеты)" style="flex:1;" />
+        <input id="mccCodeIn" type="text" inputmode="numeric" maxlength="4" placeholder="Код (5411)" style="width:110px;" />
+        <input id="mccTitleIn" type="text" placeholder="Название (Супермаркеты)" style="flex:1;" />
       </div>
       <div class="form-row">
         <select id="mccCatIn" style="flex:1;"></select>
       </div>
       <div class="form-row">
-        <input id="mccExIn" type="text" placeholder="Примеры магазинов (Пятёрочка, Магнит...)" style="flex:1;" />
-        <button id="saveMccBtn" class="action-btn primary" style="flex:0 0 auto;padding:10px 14px;" type="button">Сохранить</button>
+        <input id="mccExIn" type="text" placeholder="Магазины (Пятёрочка, Магнит...)" style="flex:1;" />
+        <button id="saveMccBtn" class="action-btn primary" style="flex:0 0 auto;padding:10px 14px;" type="button">Добавить</button>
+      </div>
+
+      <hr style="border:none;border-top:1.5px solid #EAD0BC;margin:14px 0;" />
+
+      <div style="font-weight:800;font-size:15px;margin-bottom:6px;">2. Массовый импорт списком / CSV:</div>
+      <p style="font-size:13px;color:var(--plum-muted);margin:0 0 8px;">
+        Вставьте строки в формате: <b>Код; Название; Примеры</b> (каждый код с новой строки) и выберите категорию:
+      </p>
+      <div class="form-row">
+        <select id="bulkMccCatIn" style="flex:1;"></select>
+      </div>
+      <div class="form-row">
+        <textarea id="bulkMccText" rows="4" style="width:100%;" placeholder="5411; Супермаркеты; Пятёрочка, Магнит&#10;5912; Аптеки; Горздрав, Ригла"></textarea>
+      </div>
+      <div class="toolbar-row">
+        <button id="bulkImportMccBtn" class="action-btn primary" type="button">📥 Импортировать список</button>
+        <button id="resetMccBaseBtn" class="action-btn" type="button">🔄 Обновить базу 6 банков</button>
       </div>
     </div>
   </div>
@@ -892,7 +818,7 @@
       { id: 't_vlad', name: 'Т-банк (Влад)', logo: 'tbank', color: '#EAB308', limit: '3 000 ₽/мес' },
       { id: 'ozon_sveta', name: 'Озон (Света)', logo: 'ozon', color: '#005BFF', limit: '3 000 ₽/мес' },
       { id: 'ozon_vlad', name: 'Озон (Влад)', logo: 'ozon', color: '#0046C7', limit: '3 000 ₽/мес' },
-      { id: 'gpb', name: 'Газпромбанк', logo: 'gpb', color: '#1B3B82', limit: '5 000 ₽/мес' },
+      { id: 'gpb', name: 'Газпромбанк', logo: 'gpb', color: '#1B3B82', limit: '3 000 ₽/мес' },
       { id: 'otp', name: 'ОТП', logo: 'otp', color: '#52AE30', limit: '3 000 ₽/мес' },
       { id: 'sber', name: 'Сбер', logo: 'sber', color: '#21A038', limit: 'Спасибо' }
     ];
@@ -911,37 +837,396 @@
       { id: 'fuel', name: 'АЗС и авто', emoji: '⛽', color: '#4F46E5', note: 'Заправки, мойки, автоуслуги' },
       { id: 'fun', name: 'Развлечения и кино', emoji: '🎬', color: '#9333EA', note: 'Кино, театры, выставки' },
       { id: 'tech', name: 'Электроника', emoji: '📱', color: '#0284C7', note: 'Бытовая техника и гаджеты' },
-      { id: 'health', name: 'Медуслуги', emoji: '🩺', color: '#059669', note: 'Клиники, анализы, стоматология' }
+      { id: 'health', name: 'Медуслуги', emoji: '🩺', color: '#059669', note: 'Клиники, анализы, стоматология' },
+      { id: 'none', name: 'Без кэшбэка (исключения)', emoji: '🚫', color: '#991B1B', note: 'ЖКХ, связь, переводы, налоги' }
     ];
 
+    /* Памятки по правилам из официальных PDF 6 банков */
+    const BANK_MCC_NOTES = {
+      all_banks: 'Показана сводная база по 6 банкам (Т-Банк, Альфа, ВТБ, Ozon, ГПБ, ОТП). Ищите по коду или названию магазина на русском/английском (Фикс Прайс, М.Видео, ВБ, Озон, Леруа и др.).',
+      tbank: 'Т-Банк (Black): округление кэшбэка в меньшую сторону до целого рубля. Часть касс М.Видео проходит по коду 5065 / 5719 и попадает в «Ремонт и мебель».',
+      alfa: 'Альфа-Банк (офиц. PDF): экосистемные коды 3990 (Яндекс), 3991 (Сбер) и 3992 (Газпром) работают по конкретным сервисам. Без категории «Продукты/Кафе» за Яндекс Еду и Лавку 1% не начисляется. QR-коды и Сплит/Долями — без кэшбэка.',
+      vtb: 'ВТБ (ред. 01.12.2026): за медицину (8011–8099) базовый 1% НЕ начисляется — нужна категория «Здоровье». Маркетплейсы (5262, 5300, 7278), ЖКХ (4900) и связь дают кэшбэк только при выборе соответствующей категории.',
+      ozon: 'Ozon Банк (офиц. PDF): кэшбэк рублями не начисляется за покупки на самом Ozon / Ozon Travel и при оплате по QR-коду. В «Косметику» входит 5311 (универмаги), а салоны (7230) идут отдельно.',
+      gpb: 'Газпромбанк (Понятный + Умный кэшбэк): операции учитываются от 5 000 ₽ (округление до сотен в меньшую сторону). Пекарни (5462) идут в «Кафе/Фастфуд», техника (5732/5722) — в «Дом, дача и техника».',
+      otp: 'ОТП Банк (дек. 2026): кэшбэк начисляется на суммы, кратные 100 ₽. Творчество и Цветы — 10%, Аптеки/Продукты/Техника/Маркетплейсы — 2%, ЖКХ (на сайте поставщика) — 3%. Коды 3990–3992 работают только по картам МИР. QR-коды без кэшбэка.'
+    };
+
+    /* Сводная база MCC с русскими синонимами магазинов и правилами по 6 банкам */
     const DEFAULT_MCC = [
-      { code: '5411', title: 'Супермаркеты и продуктовые', catId: 'super', examples: 'Пятёрочка, Магнит, Перекрёсток, ВкусВилл, Дикси, Лента, Ашан' },
-      { code: '5499', title: 'Специализированные продуктовые', catId: 'super', examples: 'Пекарни, мясные лавки, Красное&Белое, Бристоль, фермерские рынки' },
-      { code: '5912', title: 'Аптеки', catId: 'pharm', examples: 'Горздрав, Ригла, Столички, Аптека.ру, Еаптека, Планета Здоровья' },
-      { code: '5995', title: 'Зоомагазины и корма', catId: 'pets', examples: 'Четыре Лапы, Бетховен, Зоозавр, Старая Ферма' },
-      { code: '0742', title: 'Ветеринарные клиники', catId: 'pets', examples: 'Ветклиники, груминг, ветаптеки' },
-      { code: '5812', title: 'Кафе и рестораны', catId: 'cafe', examples: 'Рестораны, кофейни, Шоколадница, Яндекс Еда (рестораны)' },
-      { code: '5814', title: 'Фастфуд и быстрое питание', catId: 'fastfood', examples: 'Вкусно — и точка, Бургер Кинг, Rostic’s, Додо Пицца, Теремок' },
-      { code: '5651', title: 'Одежда для всей семьи', catId: 'clothes', examples: 'Gloria Jeans, O’STIN, Zarina, Lime, Sela, Снежная Королева' },
-      { code: '5661', title: 'Обувные магазины', catId: 'clothes', examples: 'Kari, Rendez-Vous, Эконика, Ralf Ringer' },
-      { code: '5691', title: 'Магазины мужской и женской одежды', catId: 'clothes', examples: 'Wildberries (оплата картой при получении), Befree, Love Republic' },
-      { code: '5977', title: 'Косметика и парфюмерия', catId: 'beauty', examples: 'Золотое Яблоко, Лэтуаль, Рив Гош, Подружка, Магнит Косметик' },
-      { code: '7230', title: 'Салоны красоты и парикмахерские', catId: 'beauty', examples: 'Парикмахерские, маникюрные студии, барбершопы' },
-      { code: '5200', title: 'Товары для дома и ремонта', catId: 'home', examples: 'Лемана ПРО (Леруа Мерлен), Оби, Петрович, ВсеИнструменты' },
-      { code: '5712', title: 'Мебель и интерьер', catId: 'home', examples: 'Hoff, Аскона, Диван.ру, Столплит' },
-      { code: '4121', title: 'Такси и лимузины', catId: 'taxi', examples: 'Яндекс Go (Такси), Ситимобил, Uber' },
-      { code: '4111', title: 'Общественный транспорт и электрички', catId: 'taxi', examples: 'Метро, Тройка, Стрелка, МЦД, пригородные электрички' },
-      { code: '5541', title: 'АЗС (заправки с оператором)', catId: 'fuel', examples: 'Лукойл, Газпромнефть, Роснефть, Татнефть, Яндекс Заправки' },
-      { code: '5542', title: 'Автоматические АЗС', catId: 'fuel', examples: 'Безоператорные заправки, колонки самообслуживания' },
-      { code: '5533', title: 'Автозапчасти и аксессуары', catId: 'fuel', examples: 'Exist, Autodoc, Авторусь, шиномонтаж' },
-      { code: '7832', title: 'Кинотеатры', catId: 'fun', examples: 'КАРО, Синема Парк, Формула Кино, Киномакс' },
-      { code: '7922', title: 'Театры, концерты, билеты', catId: 'fun', examples: 'Яндекс Афиша, Кассир.ру, МТС Live, театры' },
-      { code: '5732', title: 'Электроника и бытовая техника', catId: 'tech', examples: 'DNS, М.Видео, Эльдорадо, Ситилинк, re:Store' },
-      { code: '8011', title: 'Медицинские клиники и врачи', catId: 'health', examples: 'Медси, СМ-Клиника, Гемотест, Инвитро, Хеликс' },
-      { code: '8021', title: 'Стоматология', catId: 'health', examples: 'Частные стоматологические клиники' },
-      { code: '5262', title: 'Маркетплейсы (онлайн)', catId: 'all', examples: 'Ozon, Wildberries, Яндекс Маркет (часто не входят в повышенные)' },
-      { code: '5300', title: 'Оптовые клубы / гипермаркеты', catId: 'super', examples: 'METRO Cash & Carry (часто идёт отдельной категорией)' },
-      { code: '4900', title: 'ЖКХ и коммунальные услуги', catId: 'all', examples: 'Мосэнергосбыт, ЕИРЦ, квартплата (обычно без кэшбэка)' }
+      // Супермаркеты, продукты, алкоголь, универмаги
+      { code: '5411', title: 'Супермаркеты и продуктовые', catId: 'super',
+        examples: 'Пятёрочка, Магнит, Перекрёсток, ВкусВилл, Дикси, Лента, Ашан, Глобус, Окей, Фикс Прайс (часть точек)',
+        aliases: 'пятерочка перекресток вкусвилл ашан окей фикс прайс fix price да верный спар spar metro',
+        banks: { tbank: 'Супермаркеты', alfa: 'Продукты / Супермаркеты', vtb: 'Супермаркеты', ozon: 'Супермаркеты', gpb: 'Супермаркеты', otp: 'Продуктовые магазины (2%)' } },
+      { code: '5499', title: 'Специализированные продуктовые', catId: 'super',
+        examples: 'Красное&Белое, Бристоль, Ермолино, ВкусВилл Айс, фермерские и сырные лавки',
+        aliases: 'красное и белое кб бристоль ермолино продукты лавка',
+        banks: { tbank: 'Супермаркеты', alfa: 'Продукты / Супермаркеты', vtb: 'Супермаркеты', ozon: 'Супермаркеты', gpb: 'Супермаркеты', otp: 'Продуктовые магазины (2%)' } },
+      { code: '5462', title: 'Булочные и пекарни', catId: 'super',
+        examples: 'Буше, Хлеб Насущный, Пекарня Вольчека, Каравай-СВ',
+        aliases: 'булочная пекарня кондитерская хлеб насущный буше',
+        banks: { tbank: 'Супермаркеты', alfa: 'Продукты / Супермаркеты', vtb: 'Супермаркеты', ozon: 'Супермаркеты', gpb: 'Кафе и фастфуд (особ.)', otp: 'Продуктовые магазины (2%)' } },
+      { code: '5422', title: 'Мясо, птица и морепродукты', catId: 'super',
+        examples: 'Мясницкий ряд, Мираторг, Красная Икра, рыбные магазины',
+        aliases: 'мираторг мясницкий ряд красная икра рыба мясо',
+        banks: { tbank: 'Супермаркеты', alfa: 'Продукты / Супермаркеты', vtb: 'Супермаркеты', ozon: 'Супермаркеты', gpb: 'Супермаркеты', otp: 'Продуктовые магазины (2%)' } },
+      { code: '5441', title: 'Кондитерские, сладости, орехи', catId: 'super',
+        examples: 'Алёнка, Красный Октябрь, Кантата, магазины сухофруктов',
+        aliases: 'аленка кантата сладости конфеты чай кофе',
+        banks: { tbank: 'Супермаркеты', alfa: 'Продукты / Супермаркеты', vtb: 'Супермаркеты', ozon: 'Супермаркеты', gpb: 'Супермаркеты', otp: 'Продуктовые магазины (2%)' } },
+      { code: '5921', title: 'Алкогольные напитки навынос', catId: 'super',
+        examples: 'ВинЛаб, Ароматный Мир, SimpleWine, Градусы',
+        aliases: 'винлаб ароматный мир симплвайн алкоголь вино',
+        banks: { tbank: 'Супермаркеты', alfa: 'Алкоголь', vtb: 'Алкоголь', ozon: 'Супермаркеты', gpb: '1% (базовый)', otp: 'Алкоголь (5%)' } },
+      { code: '5715', title: 'Оптовая продажа алкоголя', catId: 'super',
+        examples: 'Алкомаркеты и дистрибьюторы напитков',
+        aliases: 'алкомаркет напитки',
+        banks: { tbank: 'Супермаркеты', alfa: '1% (базовый)', vtb: 'Алкоголь', ozon: '1% (базовый)', gpb: '1% (базовый)', otp: 'Алкоголь (5%)' } },
+      { code: '5331', title: 'Магазины фиксированных цен (Fix Price)', catId: 'super',
+        examples: 'Фикс Прайс (Fix Price), Заодно, всё по одной цене',
+        aliases: 'фикс прайс фикспрайс fix price fixprice заодно',
+        banks: { tbank: '1% (базовый)', alfa: 'Продукты / Супермаркеты', vtb: 'Дом и ремонт', ozon: '1% (базовый)', gpb: '1% (базовый)', otp: 'Продуктовые магазины (2%)' } },
+      { code: '5311', title: 'Универмаги', catId: 'super',
+        examples: 'ЦУМ, универмаги (в Ozon входит в Косметику, в ВТБ — в Дом и ремонт)',
+        aliases: 'цум универмаг золотое яблоко',
+        banks: { tbank: '1% (базовый)', alfa: 'Продукты / Супермаркеты', vtb: 'Дом и ремонт', ozon: 'Косметика', gpb: 'Прочие предприятия', otp: 'Продуктовые магазины (2%)' } },
+
+      // Маркетплейсы и экосистемы
+      { code: '5262', title: 'Маркетплейсы (онлайн)', catId: 'all',
+        examples: 'Озон (Ozon), Вайлдберриз (Wildberries), Яндекс Маркет, Мегамаркет',
+        aliases: 'озон ozon вайлдберриз валдберис вб wb wildberries яндекс маркет мегамаркет маркетплейс',
+        banks: { tbank: '1% (базовый)', alfa: 'Маркетплейсы / Супермаркеты', vtb: 'Маркетплейсы / WB (иначе 0%)', ozon: '1% (вне Ozon)', gpb: 'Прочие предприятия', otp: 'Маркетплейсы (2%)' } },
+      { code: '5300', title: 'Оптовые клубы и маркетплейсы', catId: 'all',
+        examples: 'МЕТРО (METRO Cash & Carry), Вайлдберриз (Wildberries), Озон',
+        aliases: 'метро metro вайлдберриз валдберис вб wb wildberries озон ozon',
+        banks: { tbank: '1% (базовый)', alfa: 'Маркетплейсы / Супермаркеты', vtb: 'Маркетплейсы / WB (иначе 0%)', ozon: '1% (вне Ozon)', gpb: 'Прочие предприятия', otp: 'Маркетплейсы (2%)' } },
+      { code: '5399', title: 'Товары широкого спроса / маркетплейсы', catId: 'all',
+        examples: 'Яндекс Маркет, Светофор, Чижик, Маяк',
+        aliases: 'яндекс маркет светофор чижик маяк дискаунтер',
+        banks: { tbank: '1% (базовый)', alfa: 'Маркетплейсы / Супермаркеты', vtb: '1% (базовый)', ozon: '1% (базовый)', gpb: 'Прочие предприятия', otp: 'Маркетплейсы (2%)' } },
+      { code: '5964', title: 'Каталожная торговля / Wildberries', catId: 'all',
+        examples: 'Вайлдберриз (Wildberries), дистанционные заказы по каталогам',
+        aliases: 'вайлдберриз валдберис вб wb wildberries',
+        banks: { tbank: '1% (базовый)', alfa: 'Маркетплейсы / Супермаркеты', vtb: 'Wildberries (категория)', ozon: '1% (базовый)', gpb: 'Прочие предприятия', otp: 'Маркетплейсы (2%)' } },
+      { code: '3990', title: 'Экосистема Яндекс (спецкод МИР)', catId: 'all',
+        examples: 'Яндекс Еда, Яндекс Лавка, Такси Go, Заправки, Маркет, Драйв',
+        aliases: 'яндекс еда лавка такси го заправки маркет драйв деливери delivery',
+        banks: { tbank: 'По сервису (1%)', alfa: 'По сервису (Еда, Такси, АЗС, Маркет)', vtb: '1% (базовый)', ozon: '1% (базовый)', gpb: '1% (базовый)', otp: 'По сервису (только карты МИР)' } },
+      { code: '3991', title: 'Экосистема Сбер (спецкод МИР)', catId: 'all',
+        examples: 'Самокат, Купер (СберМаркет), Мегамаркет, ЕАПТЕКА, Ситидрайв',
+        aliases: 'самокат купер сбермаркет мегамаркет еаптека ситидрайв сбер',
+        banks: { tbank: 'По сервису (1%)', alfa: 'По сервису (Самокат, Еаптека, Мегамаркет)', vtb: '1% (базовый)', ozon: '1% (базовый)', gpb: '1% (базовый)', otp: 'По сервису (только карты МИР)' } },
+      { code: '3992', title: 'Экосистема Газпром (спецкод МИР)', catId: 'all',
+        examples: 'Сервисы и партнёры экосистемы Газпром',
+        aliases: 'газпром экосистема',
+        banks: { tbank: '1% (базовый)', alfa: 'Почти все категории Альфы', vtb: '1% (базовый)', ozon: '1% (базовый)', gpb: '1% (базовый)', otp: 'По сервису (только карты МИР)' } },
+
+      // Аптеки и медицина
+      { code: '5912', title: 'Аптеки', catId: 'pharm',
+        examples: 'Горздрав, Ригла, Столички, Аптека.ру, Еаптека, Планета Здоровья, Неофарм, Вита',
+        aliases: 'горздрав ригла столички аптека ру еаптека планета здоровья неофарм вита самсон фарма 36.6',
+        banks: { tbank: 'Аптеки', alfa: 'Аптеки / Здоровье', vtb: 'Аптеки', ozon: 'Аптеки', gpb: 'Аптеки', otp: 'Аптеки (2%) / Здоровье (5%)' } },
+      { code: '5122', title: 'Лекарства и фармацевтика', catId: 'pharm',
+        examples: 'Онлайн-аптеки, Здравсити, медсклады',
+        aliases: 'здравсити лекарства фармацевтика аптека',
+        banks: { tbank: 'Аптеки', alfa: 'Аптеки / Здоровье', vtb: 'Аптеки', ozon: 'Аптеки', gpb: 'Аптеки', otp: 'Аптеки (2%)' } },
+      { code: '5975', title: 'Слуховые аппараты и медтовары', catId: 'pharm',
+        examples: 'Специализированные медмагазины',
+        aliases: 'слуховые аппараты медтовары',
+        banks: { tbank: '1% (базовый)', alfa: 'Аптеки / Здоровье', vtb: 'Здоровье (иначе 0%!)', ozon: 'Медицинские клиники', gpb: '1% (базовый)', otp: 'Здоровье и медицина (5%)' } },
+      { code: '5976', title: 'Ортопедические товары и медтехника', catId: 'health',
+        examples: 'ОРТЕКА, Кладовая Здоровья, тонометры, стельки, бандажи',
+        aliases: 'ортека кладовая здоровья ортопедия медтехника тонометр',
+        banks: { tbank: '1% (базовый)', alfa: 'Аптеки / Здоровье', vtb: 'Здоровье (иначе 0%!)', ozon: 'Медицинские клиники', gpb: 'Аптеки', otp: 'Здоровье и медицина (5%)' } },
+      { code: '8011', title: 'Медицинские клиники и врачи', catId: 'health',
+        examples: 'Медси, СМ-Клиника, Чайка, Будь Здоров, частные медцентры',
+        aliases: 'медси см клиника чайка будь здоров врач клиника больница',
+        banks: { tbank: '1% (базовый)', alfa: 'Здоровье / Медуслуги', vtb: 'Здоровье (иначе 0%!)', ozon: 'Медицинские клиники', gpb: 'Медицинские услуги', otp: 'Здоровье и медицина (5%)' } },
+      { code: '8021', title: 'Стоматология', catId: 'health',
+        examples: 'Все Свои, ПрезиДЕНТ, Зуб.ру, частные стоматологии',
+        aliases: 'все свои президент зуб ру стоматология стоматолог',
+        banks: { tbank: '1% (базовый)', alfa: 'Здоровье / Медуслуги', vtb: 'Здоровье (иначе 0%!)', ozon: 'Медицинские клиники', gpb: 'Медицинские услуги', otp: 'Здоровье и медицина (5%)' } },
+      { code: '8071', title: 'Медицинские лаборатории и анализы', catId: 'health',
+        examples: 'Инвитро, Гемотест, Хеликс, KDL, Ситилаб, CMD',
+        aliases: 'инвитро гемотест хеликс кдл ситилаб анализы лаборатория',
+        banks: { tbank: '1% (базовый)', alfa: 'Здоровье / Медуслуги', vtb: 'Здоровье (иначе 0%!)', ozon: 'Медицинские клиники', gpb: 'Медицинские услуги', otp: 'Здоровье и медицина (5%)' } },
+      { code: '8043', title: 'Оптика и контактные линзы', catId: 'health',
+        examples: 'Айкрафт, Очкарик, Линзмастер, Счастливый взгляд',
+        aliases: 'айкрафт очкарик линзмастер счастливый взгляд оптика очки линзы',
+        banks: { tbank: '1% (базовый)', alfa: 'Здоровье / Медуслуги', vtb: 'Здоровье (иначе 0%!)', ozon: 'Медицинские клиники', gpb: 'Аптеки (особ.)', otp: 'Здоровье и медицина (5%)' } },
+      { code: '8044', title: 'Оптика (доп. код)', catId: 'pharm',
+        examples: 'Салоны оптики и оправы',
+        aliases: 'оптика очки',
+        banks: { tbank: '1% (базовый)', alfa: 'Аптеки / Здоровье', vtb: 'Здоровье (иначе 0%!)', ozon: 'Медицинские клиники', gpb: '1% (базовый)', otp: 'Здоровье и медицина (5%)' } },
+
+      // Зоотовары
+      { code: '5995', title: 'Зоомагазины и корма', catId: 'pets',
+        examples: 'Четыре Лапы, Бетховен, Зоозавр, Старая Ферма, Петшоп (Petshop)',
+        aliases: 'четыре лапы 4 лапы бетховен зоозавр старая ферма петшоп petshop зоомагазин корм кошка попугай',
+        banks: { tbank: 'Животные', alfa: 'Животные', vtb: 'Зоотовары', ozon: 'Вет клиники и зоомагазины', gpb: 'Прочие предприятия', otp: 'Животные (5%)' } },
+      { code: '0742', title: 'Ветеринарные клиники', catId: 'pets',
+        examples: 'Белый Клык, Биоконтроль, ветклиники и груминг-салоны',
+        aliases: 'белый клык биоконтроль ветеринар ветклиника груминг',
+        banks: { tbank: 'Животные', alfa: 'Животные', vtb: 'Зоотовары', ozon: 'Вет клиники и зоомагазины', gpb: '1% (базовый)', otp: 'Животные (5%)' } },
+
+      // Кафе, рестораны, фастфуд
+      { code: '5812', title: 'Кафе и рестораны', catId: 'cafe',
+        examples: 'Шоколадница, Кофемания, Тануки, Якитория, Чайхона, доставка из ресторанов',
+        aliases: 'шоколадница кофемания тануки якитория чайхона ресторан кафе кофейня',
+        banks: { tbank: 'Рестораны', alfa: 'Кафе и рестораны', vtb: 'Кафе и рестораны', ozon: 'Рестораны', gpb: 'Кафе, рестораны, фастфуд', otp: 'Кафе и рестораны (5%)' } },
+      { code: '5811', title: 'Кейтеринг и доставка готовой еды', catId: 'cafe',
+        examples: 'Level Kitchen, Grow Food, My Food, банкеты и кейтеринг',
+        aliases: 'левел китчен гроу фуд май фуд рационы готовая еда',
+        banks: { tbank: 'Рестораны', alfa: 'Кафе и рестораны', vtb: 'Кафе и рестораны', ozon: 'Рестораны', gpb: 'Кафе, рестораны, фастфуд', otp: 'Кафе и рестораны (5%)' } },
+      { code: '5813', title: 'Бары, пабы, коктейль-бары', catId: 'cafe',
+        examples: 'Бары, пабы, лаунж-бары',
+        aliases: 'бар паб',
+        banks: { tbank: 'Рестораны', alfa: 'Кафе и рестораны', vtb: 'Кафе и рестораны', ozon: 'Рестораны', gpb: '1% (базовый)', otp: 'Кафе и рестораны (5%)' } },
+      { code: '5814', title: 'Фастфуд и быстрое питание', catId: 'fastfood',
+        examples: 'Вкусно — и точка, Бургер Кинг, Ростикс (KFC), Додо Пицца, Теремок, Крошка Картошка, Сбарро',
+        aliases: 'вкусно и точка макдональдс бургер кинг ростикс кфс kfc додо пицца теремок крошка картошка шаурма',
+        banks: { tbank: 'Фастфуд', alfa: 'Фастфуд', vtb: 'Кафе и рестораны', ozon: 'Фастфуд', gpb: 'Кафе, рестораны, фастфуд', otp: 'Фастфуд (5%)' } },
+
+      // Одежда, обувь, ювелирные
+      { code: '5651', title: 'Одежда для всей семьи', catId: 'clothes',
+        examples: 'Глория Джинс (Gloria Jeans), Остин (O’STIN), Зарина, Лайм, Села, Снежная Королева, Фандей',
+        aliases: 'глория джинс остин ostin зарина лайм села снежная королева фандей funday одежда',
+        banks: { tbank: 'Одежда и обувь', alfa: 'Одежда и обувь', vtb: 'Одежда и обувь', ozon: 'Одежда и обувь', gpb: 'Одежда и обувь', otp: 'Магазины одежды (5%)' } },
+      { code: '5691', title: 'Магазины мужской и женской одежды', catId: 'clothes',
+        examples: 'Вайлдберриз (оплата картой при получении в ПВЗ), Бифри, Лав Репаблик, Золла (Zolla)',
+        aliases: 'вайлдберриз вб пвз бифри лав репаблик золла zolla одежда',
+        banks: { tbank: 'Одежда и обувь', alfa: 'Одежда и обувь', vtb: 'Одежда и обувь', ozon: 'Одежда и обувь', gpb: 'Одежда и обувь', otp: 'Магазины одежды (5%)' } },
+      { code: '5661', title: 'Обувные магазины', catId: 'clothes',
+        examples: 'Кари (Kari), Рандеву (Rendez-Vous), Эконика, Ральф Рингер, Белвест, Юничел',
+        aliases: 'кари kari рандеву эконика ральф рингер белвест юничел обувь',
+        banks: { tbank: 'Одежда и обувь', alfa: 'Одежда и обувь', vtb: 'Одежда и обувь', ozon: 'Одежда и обувь', gpb: 'Одежда и обувь', otp: 'Магазины одежды (5%)' } },
+      { code: '5621', title: 'Женская одежда', catId: 'clothes',
+        examples: '12 STOREEZ, Элис (Elis), Чаруэль, Мохито',
+        aliases: 'элис женская одежда',
+        banks: { tbank: 'Одежда и обувь', alfa: 'Одежда и обувь', vtb: 'Одежда и обувь', ozon: 'Одежда и обувь', gpb: 'Одежда и обувь', otp: 'Магазины одежды (5%)' } },
+      { code: '5631', title: 'Аксессуары, сумки, головные уборы', catId: 'clothes',
+        examples: 'Мармалато, Аскент, кожгалантерея, шапки и шарфы',
+        aliases: 'мармалато аскент сумки ремни шапки',
+        banks: { tbank: 'Одежда и обувь', alfa: 'Одежда и обувь', vtb: 'Одежда и обувь', ozon: 'Одежда и обувь', gpb: 'Одежда и обувь', otp: 'Магазины одежды (5%)' } },
+      { code: '5948', title: 'Чемоданы и изделия из кожи', catId: 'clothes',
+        examples: 'Самсонайт (Samsonite), Империя Сумок, Пан Чемодан, Редмонд сумки',
+        aliases: 'самсонайт империя сумок пан чемодан чемоданы кожа',
+        banks: { tbank: 'Одежда и обувь', alfa: 'Одежда и обувь', vtb: 'Одежда и обувь', ozon: '1% (базовый)', gpb: 'Одежда и обувь', otp: 'Магазины одежды (5%)' } },
+      { code: '5641', title: 'Детская одежда и товары', catId: 'clothes',
+        examples: 'Детский Мир (иногда 5945), Акула (Acoola), Крокид (Crockid), Котофей',
+        aliases: 'детский мир акула крокид котофей детская одежда',
+        banks: { tbank: 'Детские товары', alfa: 'Детские товары', vtb: 'Детские товары', ozon: 'Товары для детей', gpb: 'Детские товары', otp: 'Детские товары (5%)' } },
+      { code: '5944', title: 'Ювелирные изделия и часы', catId: 'clothes',
+        examples: 'Соколов (Sokolov), Санлайт (Sunlight), 585 Золотой, Адамас, Бронницкий ювелир',
+        aliases: 'соколов санлайт 585 золотой адамас бронницкий ювелир золото серебро часы',
+        banks: { tbank: '1% (базовый)', alfa: 'Ювелирные изделия', vtb: 'Украшения и бижутерия', ozon: 'Ювелирные изделия', gpb: 'Ювелирные изделия', otp: 'Часы, ювелирные (5%)' } },
+
+      // Красота и косметика
+      { code: '5977', title: 'Косметика и парфюмерия', catId: 'beauty',
+        examples: 'Золотое Яблоко, Лэтуаль, Рив Гош, Подружка, Магнит Косметик, Ив Роше, Улыбка Радуги',
+        aliases: 'золотое яблоко лэтуаль летуаль рив гош подружка магнит косметик ив роше улыбка радуги косметика духи',
+        banks: { tbank: 'Косметика / Красота', alfa: 'Красота', vtb: 'Красота', ozon: 'Косметика', gpb: 'СПА, красота и косметика', otp: 'Красота (5%)' } },
+      { code: '7230', title: 'Салоны красоты и парикмахерские', catId: 'beauty',
+        examples: 'Парикмахерские, маникюрные студии, Пальчики, Точка Красоты, барбершопы',
+        aliases: 'парикмахерская салон красоты маникюр педикюр пальчики точка красоты барбершоп',
+        banks: { tbank: 'Красота', alfa: 'Красота', vtb: 'Красота', ozon: 'Салоны красоты и СПА', gpb: 'СПА, красота и косметика', otp: 'Красота (5%)' } },
+      { code: '7298', title: 'СПА-салоны и массаж', catId: 'beauty',
+        examples: 'Тайский массаж, СПА-центры, термы, WellPass',
+        aliases: 'спа массаж термы баня',
+        banks: { tbank: 'Красота', alfa: 'Красота', vtb: 'Красота', ozon: 'Салоны красоты и СПА', gpb: 'СПА, красота и косметика', otp: 'Здоровье и медицина (5%)' } },
+
+      // Дом, ремонт, дача, цветы
+      { code: '5200', title: 'Товары для дома и ремонта', catId: 'home',
+        examples: 'Лемана ПРО (Леруа Мерлен), Оби (OBI), Петрович, Максидом, ВсеИнструменты, Бауцентр',
+        aliases: 'лемана про леруа мерлен оби петрович максидом все инструменты стройка ремонт',
+        banks: { tbank: 'Ремонт и мебель', alfa: 'Дом и ремонт', vtb: 'Дом и ремонт', ozon: 'Дом и ремонт', gpb: 'Дом, дача и техника', otp: 'Дом и ремонт (5%)' } },
+      { code: '5211', title: 'Строительные материалы', catId: 'home',
+        examples: 'Строительные рынки и базы, пиломатериалы, кирпич, сухие смеси',
+        aliases: 'стройматериалы строительный рынок дерево пиломатериалы',
+        banks: { tbank: 'Ремонт и мебель', alfa: 'Дом и ремонт', vtb: 'Дом и ремонт', ozon: 'Дом и ремонт', gpb: 'Дом, дача и техника', otp: 'Дом и ремонт (5%)' } },
+      { code: '5251', title: 'Скобяные изделия и инструмент', catId: 'home',
+        examples: 'Крепёж, замки, электроинструмент, сантехника, Красный Магазин',
+        aliases: 'инструменты крепеж сантехника замки',
+        banks: { tbank: 'Ремонт и мебель', alfa: 'Дом и ремонт', vtb: 'Дом и ремонт', ozon: 'Дом и ремонт', gpb: 'Дом, дача и техника', otp: 'Дом и ремонт (5%)' } },
+      { code: '5261', title: 'Садовые центры и товары для дачи', catId: 'home',
+        examples: 'Садовый центр Дарвин, Русский Огород, саженцы, семена, удобрения, грунт, садовый инвентарь',
+        aliases: 'дарвин садовый центр дача рассада семена саженцы розы грунт удобрения',
+        banks: { tbank: 'Ремонт и мебель', alfa: 'Дом и ремонт', vtb: 'Дом и ремонт', ozon: 'Дом и ремонт', gpb: 'Дом, дача и техника', otp: 'Дом и ремонт (5%)' } },
+      { code: '5712', title: 'Мебель и интерьер', catId: 'home',
+        examples: 'Хофф (Hoff), Аскона, Диван.ру, Столплит, Шатура, Орматек, Лазурит',
+        aliases: 'хофф hoff аскона диван ру столплит шатура орматек лазурит мебель',
+        banks: { tbank: 'Ремонт и мебель', alfa: 'Дом и ремонт', vtb: 'Дом и ремонт', ozon: 'Дом и ремонт', gpb: 'Дом, дача и техника', otp: 'Дом и ремонт (5%)' } },
+      { code: '5714', title: 'Шторы, ткани, домашний текстиль', catId: 'home',
+        examples: 'Тогас (Togas), Cleanelly, салоны штор, постельное бельё и пледы',
+        aliases: 'тогас шторы постельное белье текстиль пледы',
+        banks: { tbank: 'Ремонт и мебель', alfa: 'Дом и ремонт', vtb: 'Дом и ремонт', ozon: 'Дом и ремонт', gpb: 'Дом, дача и техника', otp: 'Дом и ремонт (5%)' } },
+      { code: '5719', title: 'Посуда и товары для дома (и кассы М.Видео)', catId: 'home',
+        examples: 'Гипфел (Gipfel), Кухенленд, Галамарт, Домовой, М.Видео (часть касс)',
+        aliases: 'гипфел кухенленд галамарт домовой посуда мвидео м видео м.видео',
+        banks: { tbank: 'Ремонт и мебель', alfa: 'Дом и ремонт', vtb: 'Дом и ремонт', ozon: 'Дом и ремонт', gpb: 'Дом, дача и техника', otp: 'Дом и ремонт (5%)' } },
+      { code: '5992', title: 'Флористика и цветы', catId: 'home',
+        examples: 'Флаувау (Flowwow), Мосцветторг, цветочные салоны и букеты',
+        aliases: 'флаувау flowwow мосцветторг цветы букет',
+        banks: { tbank: 'Цветы', alfa: 'Цветы', vtb: 'Цветы', ozon: 'Цветы', gpb: '1% (базовый)', otp: 'Цветы (10%!)' } },
+      { code: '5193', title: 'Питомники и товары для флористов', catId: 'home',
+        examples: 'Садовые питомники растений, оптовые цветочные базы',
+        aliases: 'питомник растения цветы',
+        banks: { tbank: 'Цветы', alfa: 'Цветы', vtb: 'Цветы', ozon: 'Цветы', gpb: '1% (базовый)', otp: 'Цветы (10%!)' } },
+
+      // Такси, транспорт, платные дороги
+      { code: '4121', title: 'Такси и лимузины', catId: 'taxi',
+        examples: 'Яндекс Go (Такси), Ситимобил, Максим, Убер (Uber)',
+        aliases: 'яндекс такси го ситимобил максим убер',
+        banks: { tbank: 'Такси', alfa: 'Такси', vtb: 'Такси', ozon: 'Такси', gpb: 'Такси и транспорт', otp: 'Такси (5%)' } },
+      { code: '4111', title: 'Общественный транспорт и электрички', catId: 'taxi',
+        examples: 'Метро, МЦД, пригородные электрички ЦППК, пополнение Тройки/Стрелки, автобусы',
+        aliases: 'метро мцд электричка цппк тройка стрелка автобус транспорт',
+        banks: { tbank: 'Местный транспорт', alfa: 'Транспорт (от 100 ₽)', vtb: 'Транспорт', ozon: 'Транспорт', gpb: 'Такси и транспорт', otp: 'Транспорт (5%)' } },
+      { code: '4112', title: 'Железнодорожные билеты (РЖД)', catId: 'taxi',
+        examples: 'РЖД, Туту.ру (Ж/Д билеты), Сапсан, Аэроэкспресс',
+        aliases: 'ржд туту сапсан аэроэкспресс поезд билеты',
+        banks: { tbank: 'Ж/д билеты', alfa: 'Транспорт (от 100 ₽)', vtb: 'Ж/д билеты', ozon: 'ЖД билеты', gpb: 'Такси и транспорт', otp: 'Транспорт (5%)' } },
+      { code: '7512', title: 'Каршеринг и аренда авто', catId: 'taxi',
+        examples: 'Делимобиль, Яндекс Драйв, Ситидрайв, BelkaCar',
+        aliases: 'делимобиль яндекс драйв ситидрайв белкакар каршеринг',
+        banks: { tbank: 'Каршеринг', alfa: 'Аренда авто', vtb: 'Аренда авто', ozon: 'Каршеринг', gpb: '1% (базовый)', otp: 'Прокат авто и каршеринг (5%)' } },
+      { code: '4784', title: 'Платные дороги и мосты', catId: 'taxi',
+        examples: 'Автодор (М-4, М-11, М-12, ЦКАД), транспондер T-pass, ЗСД',
+        aliases: 'автодор м4 м11 м12 цкад транспондер зсд платная дорога',
+        banks: { tbank: 'Платные дороги', alfa: 'Авто / Автоуслуги', vtb: 'Платные дороги', ozon: 'Транспорт', gpb: '1% (базовый)', otp: 'Транспорт (5%)' } },
+
+      // АЗС и авто
+      { code: '5541', title: 'АЗС (заправки с оператором)', catId: 'fuel',
+        examples: 'Лукойл, Газпромнефть, Роснефть, Татнефть, Нефтьмагистраль, Тебойл',
+        aliases: 'лукойл газпромнефть роснефть татнефть нефтьмагистраль тебойл бензин заправка азс',
+        banks: { tbank: 'Заправки', alfa: 'АЗС', vtb: 'АЗС', ozon: 'Топливо и АЗС', gpb: 'АЗС (Умный кэшбэк)', otp: 'АЗС (5%)' } },
+      { code: '5542', title: 'Автоматические АЗС и онлайн-заправки', catId: 'fuel',
+        examples: 'Яндекс Заправки, колонки самообслуживания',
+        aliases: 'яндекс заправки топливо азс',
+        banks: { tbank: 'Заправки', alfa: 'АЗС', vtb: 'АЗС', ozon: 'Топливо и АЗС', gpb: 'АЗС (Умный кэшбэк)', otp: 'АЗС (5%)' } },
+      { code: '5533', title: 'Автозапчасти и аксессуары', catId: 'fuel',
+        examples: 'Экзист (Exist), Автодок (Autodoc), Авторусь, ЕМЕКС (EMEX), Би-Би',
+        aliases: 'экзист автодок авторусь емекс биби автозапчасти шины диски масло',
+        banks: { tbank: 'Автоуслуги', alfa: 'Авто / Автозапчасти', vtb: 'Автоуслуги', ozon: 'Автоуслуги', gpb: '1% (базовый)', otp: 'Запчасти и аксессуары (5%)' } },
+      { code: '7538', title: 'Автосервисы и СТО', catId: 'fuel',
+        examples: 'Фит Сервис (Fit Service), Вилгуд, техцентры, шиномонтаж',
+        aliases: 'фит сервис вилгуд сто автосервис шиномонтаж ремонт авто',
+        banks: { tbank: 'Автоуслуги', alfa: 'Авто / Автоуслуги', vtb: 'Автоуслуги', ozon: 'Автоуслуги', gpb: '1% (базовый)', otp: 'Автоуслуги (5%)' } },
+      { code: '7542', title: 'Автомойки', catId: 'fuel',
+        examples: 'Мойки самообслуживания, детейлинг-центры',
+        aliases: 'автомойка мойка детейлинг',
+        banks: { tbank: 'Автоуслуги', alfa: 'Авто / Автоуслуги', vtb: 'Автоуслуги', ozon: 'Автоуслуги', gpb: '1% (базовый)', otp: 'Автоуслуги (5%)' } },
+      { code: '7523', title: 'Парковки и гаражи', catId: 'fuel',
+        examples: 'Парковки России (Моспаркинг), платные паркинги ТЦ и аэропортов',
+        aliases: 'моспаркинг парковки россии парковка паркинг',
+        banks: { tbank: '1% (базовый)', alfa: 'Авто / Автоуслуги', vtb: 'Платные дороги', ozon: 'Транспорт', gpb: 'Прочие предприятия', otp: 'Транспорт (5%)' } },
+
+      // Развлечения, кино, хобби, книги, спорт
+      { code: '7832', title: 'Кинотеатры', catId: 'fun',
+        examples: 'КАРО, Синема Парк, Формула Кино, Киномакс, Москино',
+        aliases: 'каро синема парк формула кино киномакс москино кинотеатр билеты в кино',
+        banks: { tbank: 'Кино', alfa: 'Развлечения', vtb: 'Театры и кино', ozon: 'Развлечения', gpb: 'Кино и развлечения', otp: 'Кино и развлечения (5%)' } },
+      { code: '7922', title: 'Театры, концерты, билеты', catId: 'fun',
+        examples: 'Яндекс Афиша, Кассир.ру, МТС Live, Тикетленд, театры и цирки',
+        aliases: 'яндекс афиша кассир ру мтс лайв тикетленд театр концерт цирк билеты',
+        banks: { tbank: 'Искусство', alfa: 'Развлечения', vtb: 'Театры и кино', ozon: 'Развлечения', gpb: 'Кино и развлечения', otp: 'Кино и развлечения (5%)' } },
+      { code: '7991', title: 'Музеи, выставки, достопримечательности', catId: 'fun',
+        examples: 'Третьяковская галерея, Эрмитаж, ВДНХ, Пушкинский музей, выставки',
+        aliases: 'третьяковка эрмитаж вднх музей выставка галерея',
+        banks: { tbank: 'Искусство', alfa: 'Развлечения', vtb: 'Развлечения', ozon: 'Выставки и музеи', gpb: 'Кино и развлечения', otp: 'Кино и развлечения (5%)' } },
+      { code: '7997', title: 'Фитнес-клубы и бассейны', catId: 'fun',
+        examples: 'World Class, DDX Fitness, Spirit Fitness, СССР, бассейны',
+        aliases: 'ворлд класс ддх спирит ссср фитнес спортзал бассейн абонемент',
+        banks: { tbank: 'Тренировки', alfa: 'Активный отдых', vtb: 'Фитнес', ozon: 'Фитнес', gpb: 'Фитнес и спорттовары', otp: 'Кино и развлечения (5%)' } },
+      { code: '5941', title: 'Спорттовары', catId: 'fun',
+        examples: 'Спортмастер, Кант, Триал-Спорт, Декатлон (Desport)',
+        aliases: 'спортмастер кант триал спорт декатлон деспорт спорттовары',
+        banks: { tbank: 'Спорттовары', alfa: 'Спортивные товары', vtb: 'Спортивные товары', ozon: 'Спорттовары', gpb: 'Фитнес и спорттовары', otp: 'Спортивные товары (5%)' } },
+      { code: '5942', title: 'Книжные магазины', catId: 'fun',
+        examples: 'Читай-город, Буквоед, Лабиринт, Республика, Московский Дом Книги',
+        aliases: 'читай город буквоед лабиринт республика книги канцтовары',
+        banks: { tbank: 'Книги и канцтовары', alfa: 'Книги', vtb: 'Книги и канцтовары', ozon: 'Книги', gpb: 'Прочие предприятия', otp: 'Книги (5%)' } },
+      { code: '5970', title: 'Товары для творчества и рукоделия', catId: 'fun',
+        examples: 'Леонардо, Иголочка, художественные салоны, маркеры и бумага',
+        aliases: 'леонардо иголочка творчество хобби рукоделие маркеры краски',
+        banks: { tbank: 'Подарки и творчество', alfa: 'Развлечения', vtb: 'Искусство', ozon: 'Искусство', gpb: 'Прочие предприятия', otp: 'Творчество и хобби (10%!)' } },
+      { code: '5949', title: 'Ткани, пряжа, шитьё', catId: 'fun',
+        examples: 'Магазины тканей, пряжи, фурнитуры и рукоделия',
+        aliases: 'ткани пряжа шитье фурнитура',
+        banks: { tbank: 'Подарки и творчество', alfa: 'Развлечения', vtb: 'Дом и ремонт', ozon: 'Искусство', gpb: '1% (базовый)', otp: 'Творчество и хобби (10%!)' } },
+      { code: '5945', title: 'Игрушки и настольные игры', catId: 'fun',
+        examples: 'Детский Мир, Мир Кубиков, Мосигра, Хобби Геймс',
+        aliases: 'детский мир мир кубиков лего мосигра игрушки настольные игры',
+        banks: { tbank: 'Детские товары', alfa: 'Детские товары', vtb: 'Детские товары', ozon: 'Товары для детей', gpb: 'Детские товары', otp: 'Детские товары (5%)' } },
+
+      // Электроника, бытовая техника и "плавающие" коды М.Видео
+      { code: '5732', title: 'Электроника и бытовая техника', catId: 'tech',
+        examples: 'ДНС (DNS), М.Видео, Эльдорадо, Ситилинк, Технопарк, re:Store',
+        aliases: 'днс dns мвидео м видео м.видео эльдорадо ситилинк технопарк рестор электроника телефон ноутбук',
+        banks: { tbank: 'Гаджеты и техника', alfa: 'Техника / Маркетплейсы', vtb: 'Электроника', ozon: 'Электроника и техника', gpb: 'Дом, дача и техника', otp: 'Бытовая техника (2%)' } },
+      { code: '5722', title: 'Бытовые приборы (и техника для дома)', catId: 'tech',
+        examples: 'М.Видео / Эльдорадо (крупная техника), Haier, Bork, Dyson, Polaris',
+        aliases: 'мвидео м видео м.видео эльдорадо хаер борк дайсон полярис холодильник стиральная машина пылесос',
+        banks: { tbank: 'Гаджеты и техника', alfa: 'Техника', vtb: 'Электроника', ozon: 'Электроника и техника', gpb: 'Дом, дача и техника', otp: 'Бытовая техника (2%)' } },
+      { code: '5065', title: 'Электрооборудование (частые кассы М.Видео)', catId: 'home',
+        examples: 'М.Видео и Эльдорадо (часть терминалов и доставки), ВсеИнструменты, ЭТМ',
+        aliases: 'мвидео м видео м.видео эльдорадо все инструменты электротовары лампы розетки',
+        banks: { tbank: 'Ремонт и мебель', alfa: 'Дом и ремонт / Техника', vtb: 'Дом и ремонт', ozon: 'Дом и ремонт', gpb: 'Дом, дача и техника', otp: 'Дом и ремонт (5%)' } },
+      { code: '7379', title: 'Ремонт компьютеров и оргтехники', catId: 'tech',
+        examples: 'Сервисные центры ПК, смартфонов и ноутбуков',
+        aliases: 'ремонт ноутбуков компьютеров телефонов сервисный центр',
+        banks: { tbank: '1% (базовый)', alfa: 'Техника', vtb: '1% (базовый)', ozon: 'Дом и ремонт', gpb: '1% (базовый)', otp: '1% (базовый)' } },
+
+      // Исключения (без базового 1% или полные исключения)
+      { code: '4900', title: 'ЖКХ и коммунальные услуги', catId: 'none',
+        examples: 'Мосэнергосбыт, МособлЕИРЦ, квартплата, газ, вода, капремонт',
+        aliases: 'мосэнергосбыт мособлеирц еирц жкх коммуналка квартплата свет газ вода',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (если не выбрано ЖКХ)', vtb: 'Усл. исключение (только с кат. ЖКХ)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: 'ЖКХ (3% только на сайте поставщика)' } },
+      { code: '4814', title: 'Мобильная связь и интернет', catId: 'none',
+        examples: 'Пополнение МТС, Билайн, МегаФон, Теле2, Ростелеком, МГТС',
+        aliases: 'мтс билайн мегафон теле2 ростелеком мгтс телефон интернет связь',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: 'Усл. исключение (только с кат. Связь)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '4812', title: 'Салоны связи и продажа телефонов', catId: 'none',
+        examples: 'Офисы продаж МТС, Билайн, МегаФон, Теле2',
+        aliases: 'салон связи мтс билайн мегафон теле2 симка',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '6300', title: 'Страхование (ОСАГО, КАСКО, ДМС)', catId: 'none',
+        examples: 'Ингосстрах, Ресо, АльфаСтрахование, Т-Страхование, Сравни.ру',
+        aliases: 'ингосстрах ресо осаго каско страховка страхование',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: 'Усл. исключение (только с кат. Страхование)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '9311', title: 'Налоги и сборы (ФНС)', catId: 'none',
+        examples: 'Оплата налогов, патентов, пошлин на Госуслугах и nalog.ru',
+        aliases: 'налоги фнс налог госуслуги пошлина',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (если не выбраны Налоги)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '9222', title: 'Штрафы ГИБДД и судебные приставы', catId: 'none',
+        examples: 'Оплата штрафов ГИБДД, ФССП',
+        aliases: 'штрафы гибдд гаи фссп приставы',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (если не выбраны Штрафы)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '9390', title: 'Госуслуги и госплатежи', catId: 'none',
+        examples: 'Портал Госуслуг, госпошлины за паспорт и регистрацию',
+        aliases: 'госуслуги госпошлина паспорт',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '9402', title: 'Почта России и почтовые службы', catId: 'none',
+        examples: 'Отделения Почты России, отправка посылок и писем',
+        aliases: 'почта россии посылка бандероль',
+        banks: { tbank: '1% (базовый)', alfa: '1% (базовый)', vtb: 'Усл. исключение (0% без акции)', ozon: '🚫 Исключение (0%)', gpb: '1% (базовый)', otp: '🚫 Исключение (0%)' } },
+      { code: '7311', title: 'Рекламные услуги', catId: 'none',
+        examples: 'Яндекс Директ, ВК Реклама, продвижение объявлений',
+        aliases: 'реклама яндекс директ вк',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '7399', title: 'Бизнес-услуги и сервисы объявлений', catId: 'none',
+        examples: 'Авито (платные услуги, тарифы и продвижение)',
+        aliases: 'авито avito продвижение объявления',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '6012', title: 'Финансовые организации и переводы', catId: 'none',
+        examples: 'Пополнение кошельков, погашение кредитов, банковские услуги',
+        aliases: 'перевод кредит кошелек банк',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+      { code: '6051', title: 'Квази-кэш (брокеры, лотереи, кошельки)', catId: 'none',
+        examples: 'Брокерские счета, Столото, электронные кошельки ЮMoney',
+        aliases: 'столото лотерея юмани яндекс деньги брокер',
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } }
     ];
 
     const POSTER_THEMES = [
@@ -980,6 +1265,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.banks) && Array.isArray(parsed.categories)) {
+            const hasRichMcc = Array.isArray(parsed.mccList) && parsed.mccList.some(x => x && x.banks && x.aliases);
             return {
               month: parsed.month || getCurrentMonthKey(),
               tab: parsed.tab || 'checkout',
@@ -987,10 +1273,12 @@
               onlyActive: parsed.onlyActive !== undefined ? parsed.onlyActive : true,
               search: '',
               mccSearch: '',
+              mccBankFilter: parsed.mccBankFilter || 'all_banks',
+              mccCatFilter: parsed.mccCatFilter || 'all_filter',
               selectedBankId: parsed.selectedBankId || parsed.banks[0]?.id || 'vtb',
               banks: parsed.banks,
               categories: parsed.categories,
-              mccList: Array.isArray(parsed.mccList) ? parsed.mccList : DEFAULT_MCC,
+              mccList: hasRichMcc ? parsed.mccList : DEFAULT_MCC,
               rates: parsed.rates || {},
               poster: Object.assign({
                 mode: 'banks',
@@ -1015,6 +1303,8 @@
         onlyActive: true,
         search: '',
         mccSearch: '',
+        mccBankFilter: 'all_banks',
+        mccCatFilter: 'all_filter',
         selectedBankId: 'vtb',
         banks: DEFAULT_BANKS,
         categories: DEFAULT_CATEGORIES,
@@ -1029,7 +1319,7 @@
             ozon_sveta: { fastfood: 3, beauty: 5, health: 5, all: 1 },
             ozon_vlad: { fuel: 5, clothes: 5, taxi: 5 },
             gpb: { fuel: 5, cafe: 5, taxi: 5 },
-            otp: { home: 5, fun: 5, beauty: 5 },
+            otp: { home: 5, fun: 10, beauty: 5 },
             sber: { cafe: 5, super: 2 }
           }
         },
@@ -1061,7 +1351,7 @@
       el.textContent = msg;
       el.style.display = 'block';
       clearTimeout(el._t);
-      el._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 2600);
     }
 
     /* ================= ВЕКТОРНЫЕ ИКОНКИ БАНКОВ ================= */
@@ -1113,7 +1403,6 @@
       return state.rates[state.month];
     }
 
-    /* ================= ИНИЦИАЛИЗАЦИЯ ШАПКИ ================= */
     function renderMonthSelect() {
       const sel = document.getElementById('monthSelect');
       const opts = buildMonthOptions();
@@ -1137,7 +1426,6 @@
       });
     });
 
-    /* ================= ОСНОВНОЙ РЕНДЕР ================= */
     function render() {
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === state.tab);
@@ -1167,6 +1455,7 @@
 
       if (state.checkoutView === 'categories') {
         const list = state.categories.filter(cat => {
+          if (cat.id === 'none') return false;
           if (q && !cat.name.toLowerCase().includes(q) && !(cat.note || '').toLowerCase().includes(q)) return false;
           if (state.onlyActive) {
             return state.banks.some(b => (mRates[b.id]?.[cat.id] || 0) > 0);
@@ -1279,7 +1568,7 @@
         <div class="toolbar-row">
           <button class="action-btn" onclick="copyFromPrevMonth()" type="button">📋 Из прошлого мес.</button>
           <button class="action-btn" onclick="openBankModal()" type="button">🏦 Банки (${state.banks.length})</button>
-          <button class="action-btn" onclick="openCatModal()" type="button">🏷️ Категории (${state.categories.length})</button>
+          <button class="action-btn" onclick="openCatModal()" type="button">🏷️ Категории (${state.categories.filter(c => c.id !== 'none').length})</button>
         </div>
 
         <div class="bank-grid">
@@ -1311,7 +1600,7 @@
               </div>
               <button class="mini-pill" onclick="clearBankRates('${curBank.id}')" type="button">Очистить</button>
             </div>
-            ${state.categories.map(cat => {
+            ${state.categories.filter(c => c.id !== 'none').map(cat => {
               const val = Number(bRates[cat.id] || 0);
               const isOn = val > 0;
               return `
@@ -1377,33 +1666,69 @@
       showToast(`Скопировано из: ${formatMonthTitle(prevKey)}`);
     };
 
-    /* --- 3. ВКЛАДКА «СПРАВОЧНИК MCC» --- */
+    /* --- 3. ВКЛАДКА «СПРАВОЧНИК MCC» ПО 6 БАНКАМ --- */
     function renderMccTab(root) {
       const q = (state.mccSearch || '').trim().toLowerCase();
+      const bankFilter = state.mccBankFilter || 'all_banks';
+      const catFilter = state.mccCatFilter || 'all_filter';
       const mRates = getMonthRates();
 
+      const bankTabs = [
+        { id: 'all_banks', label: '🌐 Все банки' },
+        { id: 'tbank', label: 'Т-Банк' },
+        { id: 'alfa', label: 'Альфа' },
+        { id: 'vtb', label: 'ВТБ' },
+        { id: 'ozon', label: 'Ozon' },
+        { id: 'gpb', label: 'Газпромбанк' },
+        { id: 'otp', label: 'ОТП' }
+      ];
+
       const filtered = state.mccList.filter(item => {
+        if (catFilter !== 'all_filter' && item.catId !== catFilter) return false;
         if (!q) return true;
         const cat = state.categories.find(c => c.id === item.catId);
+        const bankRuleText = item.banks ? Object.values(item.banks).join(' ').toLowerCase() : '';
         return item.code.includes(q) ||
                item.title.toLowerCase().includes(q) ||
                (item.examples || '').toLowerCase().includes(q) ||
-               (cat && cat.name.toLowerCase().includes(q));
+               (item.aliases || '').toLowerCase().includes(q) ||
+               (cat && cat.name.toLowerCase().includes(q)) ||
+               bankRuleText.includes(q);
       });
 
       let html = `
         <div class="search-row">
-          <input id="mccSearchIn" class="search-input" type="search" value="${(state.mccSearch || '').replace(/"/g, '&quot;')}" placeholder="Код 5411, магазин или категория..." />
+          <input id="mccSearchIn" class="search-input" type="search" value="${(state.mccSearch || '').replace(/"/g, '&quot;')}" placeholder="М.Видео, Фикс Прайс, 5411 или банк..." />
           <button class="filter-pill active" onclick="openMccModal()" type="button">+ Код</button>
+        </div>
+
+        <div class="mcc-filter-bar">
+          ${bankTabs.map(bt => `
+            <button class="mini-pill ${bankFilter === bt.id ? 'on' : ''}" onclick="setMccBankFilter('${bt.id}')" type="button">${bt.label}</button>
+          `).join('')}
+        </div>
+
+        <div class="bank-rule-banner">${BANK_MCC_NOTES[bankFilter] || ''}</div>
+
+        <div class="mcc-filter-bar">
+          <button class="mini-pill ${catFilter === 'all_filter' ? 'on' : ''}" onclick="setMccCatFilter('all_filter')" type="button">Все (${state.mccList.length})</button>
+          <button class="mini-pill ${catFilter === 'none' ? 'on' : ''}" onclick="setMccCatFilter('none')" type="button">🚫 Исключения</button>
+          ${state.categories.filter(c => c.id !== 'none').map(c => `
+            <button class="mini-pill ${catFilter === c.id ? 'on' : ''}" onclick="setMccCatFilter('${c.id}')" type="button">${c.emoji} ${c.name}</button>
+          `).join('')}
         </div>
       `;
 
       if (!filtered.length) {
-        html += `<div class="card" style="text-align:center;color:var(--plum-muted);">MCC-код не найден. Нажмите «+ Код», чтобы добавить свой.</div>`;
+        html += `<div class="card" style="text-align:center;color:var(--plum-muted);">MCC-код или магазин не найден. Нажмите «+ Код», чтобы добавить свой.</div>`;
       } else {
         filtered.forEach(item => {
           const cat = state.categories.find(c => c.id === item.catId);
-          const offers = cat ? state.banks
+          const specificRule = (bankFilter !== 'all_banks' && item.banks) ? item.banks[bankFilter] : null;
+          const isExcl = specificRule ? specificRule.includes('🚫') : (item.catId === 'none');
+          const isCond = specificRule ? (specificRule.includes('Усл.') || specificRule.includes('0%!')) : false;
+
+          const offers = (!isExcl && cat && cat.id !== 'none') ? state.banks
             .map(b => ({ bank: b, pct: Number(mRates[b.id]?.[cat.id] || 0) }))
             .filter(x => x.pct > 0)
             .sort((a, b) => b.pct - a.pct) : [];
@@ -1414,11 +1739,20 @@
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
                 <div style="min-width:0;">
                   <div style="font-size:17px;font-weight:800;color:var(--plum-text);">${item.title}</div>
-                  ${cat ? `<div class="mcc-cat-pill">${cat.emoji} ${cat.name}</div>` : ''}
+                  ${specificRule
+                    ? `<div class="mcc-cat-pill ${isExcl ? 'excl' : (isCond ? 'cond' : '')}">${specificRule}</div>`
+                    : (cat ? `<div class="mcc-cat-pill ${isExcl ? 'excl' : ''}">${cat.emoji} ${cat.name}</div>` : '')
+                  }
                 </div>
-                <div class="mcc-badge">${item.code}</div>
+                <div class="mcc-badge ${isExcl ? 'excl' : (isCond ? 'cond' : '')}">${item.code}</div>
               </div>
               ${item.examples ? `<div class="mcc-examples">${item.examples}</div>` : ''}
+              ${bankFilter === 'all_banks' && item.banks ? `
+                <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #EAD0BC;font-size:12px;color:var(--plum-muted);line-height:1.5;">
+                  <b>Т:</b> ${item.banks.tbank} · <b>Альфа:</b> ${item.banks.alfa} · <b>ВТБ:</b> ${item.banks.vtb}<br/>
+                  <b>Ozon:</b> ${item.banks.ozon} · <b>ГПБ:</b> ${item.banks.gpb} · <b>ОТП:</b> ${item.banks.otp}
+                </div>
+              ` : ''}
               ${offers.length ? `
                 <div class="badges-wrap" style="margin-top:10px;padding-top:9px;border-top:1px solid #EAD0BC;">
                   ${offers.map(o => `
@@ -1447,12 +1781,26 @@
       }
     }
 
+    window.setMccBankFilter = (bankKey) => {
+      state.mccBankFilter = bankKey;
+      saveState();
+      render();
+    };
+
+    window.setMccCatFilter = (catId) => {
+      state.mccCatFilter = catId;
+      saveState();
+      render();
+    };
+
     window.openMccModal = () => {
       document.getElementById('mccCodeIn').value = '';
       document.getElementById('mccTitleIn').value = '';
       document.getElementById('mccExIn').value = '';
-      document.getElementById('mccCatIn').innerHTML = state.categories
-        .map(c => `<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+      document.getElementById('bulkMccText').value = '';
+      const opts = state.categories.map(c => `<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+      document.getElementById('mccCatIn').innerHTML = opts;
+      document.getElementById('bulkMccCatIn').innerHTML = opts;
       document.getElementById('mccModal').classList.add('open');
     };
 
@@ -1465,11 +1813,59 @@
       }
       const catId = document.getElementById('mccCatIn').value;
       const examples = document.getElementById('mccExIn').value.trim();
-      state.mccList.unshift({ code, title, catId, examples });
+      const existIdx = state.mccList.findIndex(x => x.code === code);
+      if (existIdx >= 0) state.mccList[existIdx] = Object.assign(state.mccList[existIdx], { code, title, catId, examples });
+      else state.mccList.unshift({ code, title, catId, examples });
       saveState();
       closeModal('mccModal');
       render();
-      showToast(`MCC ${code} добавлен`);
+      showToast(`MCC ${code} сохранён`);
+    });
+
+    document.getElementById('bulkImportMccBtn').addEventListener('click', () => {
+      const raw = document.getElementById('bulkMccText').value.trim();
+      if (!raw) {
+        showToast('Вставьте хотя бы одну строку с кодом');
+        return;
+      }
+      const catId = document.getElementById('bulkMccCatIn').value;
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let added = 0;
+
+      lines.forEach(line => {
+        const parts = line.split(/[;\t|]+/).map(p => p.trim());
+        const codeMatch = (parts[0] || '').match(/\d{4}/);
+        if (!codeMatch) return;
+        const code = codeMatch[0];
+        const title = parts[1] || `Код MCC ${code}`;
+        const examples = parts[2] || '';
+        const idx = state.mccList.findIndex(x => x.code === code);
+        if (idx >= 0) state.mccList[idx] = Object.assign(state.mccList[idx], { code, title, catId, examples });
+        else state.mccList.unshift({ code, title, catId, examples });
+        added++;
+      });
+
+      if (!added) {
+        showToast('Не найдены 4-значные коды в тексте');
+        return;
+      }
+      saveState();
+      closeModal('mccModal');
+      render();
+      showToast(`Импортировано кодов: ${added}`);
+    });
+
+    document.getElementById('resetMccBaseBtn').addEventListener('click', () => {
+      const map = new Map();
+      DEFAULT_MCC.forEach(item => map.set(item.code, item));
+      state.mccList.forEach(item => {
+        if (!map.has(item.code)) map.set(item.code, item);
+      });
+      state.mccList = Array.from(map.values());
+      saveState();
+      closeModal('mccModal');
+      render();
+      showToast(`База обновлена (${state.mccList.length} кодов)`);
     });
 
     /* --- 4. ВКЛАДКА «ШПАРГАЛКА» (3:4) --- */
@@ -1477,6 +1873,7 @@
       const p = state.poster;
       const banksOpen = Boolean(p.banksOpen);
       const catsOpen = Boolean(p.catsOpen);
+      const posterCats = state.categories.filter(c => c.id !== 'none');
 
       const html = `
         <div class="card">
@@ -1512,7 +1909,6 @@
             `).join('')}
           </div>
 
-          <!-- Раскрывающийся список банков (не сворачивается при клике по кнопкам) -->
           <div class="accordion-box">
             <button class="accordion-head" onclick="togglePosterAccordion('banksOpen')" type="button">
               <span id="banksCountTitle">${banksOpen ? '▼' : '▶'} Выбрать банки (${p.selectedBanks.length} из ${state.banks.length})</span>
@@ -1530,10 +1926,9 @@
             </div>
           </div>
 
-          <!-- Раскрывающийся список категорий (не сворачивается при клике по кнопкам) -->
           <div class="accordion-box">
             <button class="accordion-head" onclick="togglePosterAccordion('catsOpen')" type="button">
-              <span id="catsCountTitle">${catsOpen ? '▼' : '▶'} Выбрать категории (${p.selectedCats.length} из ${state.categories.length})</span>
+              <span id="catsCountTitle">${catsOpen ? '▼' : '▶'} Выбрать категории (${p.selectedCats.filter(id => id !== 'none').length} из ${posterCats.length})</span>
             </button>
             <div id="catsAccBody" class="accordion-body ${catsOpen ? 'open' : ''}">
               <div style="display:flex;gap:6px;margin-bottom:6px;">
@@ -1541,7 +1936,7 @@
                 <button class="mini-pill" onclick="selectAllPosterCats(false)" type="button">Снять все</button>
               </div>
               <div class="check-pills">
-                ${state.categories.map(c => `
+                ${posterCats.map(c => `
                   <button id="pc_${c.id}" class="mini-pill ${p.selectedCats.includes(c.id) ? 'on' : ''}" onclick="togglePosterCat('${c.id}')" type="button">${c.emoji} ${c.name}</button>
                 `).join('')}
               </div>
@@ -1570,11 +1965,12 @@
       const isBanks = key === 'banksOpen';
       const body = document.getElementById(isBanks ? 'banksAccBody' : 'catsAccBody');
       const title = document.getElementById(isBanks ? 'banksCountTitle' : 'catsCountTitle');
+      const posterCats = state.categories.filter(c => c.id !== 'none');
       if (body) body.classList.toggle('open', state.poster[key]);
       if (title) {
         title.textContent = isBanks
           ? `${state.poster.banksOpen ? '▼' : '▶'} Выбрать банки (${state.poster.selectedBanks.length} из ${state.banks.length})`
-          : `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${state.poster.selectedCats.length} из ${state.categories.length})`;
+          : `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${state.poster.selectedCats.filter(id => id !== 'none').length} из ${posterCats.length})`;
       }
     };
 
@@ -1611,20 +2007,22 @@
       saveState();
       const btn = document.getElementById('pc_' + id);
       if (btn) btn.classList.toggle('on', arr.includes(id));
+      const posterCats = state.categories.filter(c => c.id !== 'none');
       const title = document.getElementById('catsCountTitle');
-      if (title) title.textContent = `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${arr.length} из ${state.categories.length})`;
+      if (title) title.textContent = `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${arr.filter(x => x !== 'none').length} из ${posterCats.length})`;
       generatePosterImage();
     };
 
     window.selectAllPosterCats = (all) => {
-      state.poster.selectedCats = all ? state.categories.map(c => c.id) : [];
+      const posterCats = state.categories.filter(c => c.id !== 'none');
+      state.poster.selectedCats = all ? posterCats.map(c => c.id) : [];
       saveState();
-      state.categories.forEach(c => {
+      posterCats.forEach(c => {
         const btn = document.getElementById('pc_' + c.id);
         if (btn) btn.classList.toggle('on', all);
       });
       const title = document.getElementById('catsCountTitle');
-      if (title) title.textContent = `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${state.poster.selectedCats.length} из ${state.categories.length})`;
+      if (title) title.textContent = `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${state.poster.selectedCats.length} из ${posterCats.length})`;
       generatePosterImage();
     };
 
@@ -1777,7 +2175,6 @@
       const theme = POSTER_THEMES.find(t => t.id === p.theme) || POSTER_THEMES[1];
       const mRates = getMonthRates();
 
-      // Фон
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
       bgGrad.addColorStop(0, theme.bg1);
       bgGrad.addColorStop(1, theme.bg2);
@@ -1796,7 +2193,6 @@
         }
       }
 
-      // Крупный заголовок
       const monthWord = formatMonthTitle(state.month).split(' ')[0].toUpperCase();
       ctx.textAlign = 'center';
       ctx.fillStyle = theme.title;
@@ -1807,14 +2203,14 @@
       if (p.mode === 'banks') {
         state.banks.filter(b => p.selectedBanks.includes(b.id)).forEach(b => {
           const rows = state.categories
-            .filter(c => p.selectedCats.includes(c.id))
+            .filter(c => c.id !== 'none' && p.selectedCats.includes(c.id))
             .map(c => ({ icon: c.emoji, color: c.color, pct: Number(mRates[b.id]?.[c.id] || 0), label: c.name }))
             .filter(r => r.pct > 0)
             .sort((a, b) => b.pct - a.pct);
           if (rows.length) blocks.push({ type: 'bank', bank: b, title: b.name, rows });
         });
       } else {
-        state.categories.filter(c => p.selectedCats.includes(c.id)).forEach(c => {
+        state.categories.filter(c => c.id !== 'none' && p.selectedCats.includes(c.id)).forEach(c => {
           const rows = state.banks
             .filter(b => p.selectedBanks.includes(b.id))
             .map(b => ({ icon: '🏦', color: b.color, pct: Number(mRates[b.id]?.[c.id] || 0), label: b.name }))
@@ -1872,7 +2268,6 @@
             ctx.fillText(blk.cat.emoji, x + cardW / 2, y + 2);
           }
 
-          // Крупный заголовок карточки
           ctx.fillStyle = theme.text;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
@@ -1885,7 +2280,6 @@
           });
           curY += titleLines.length * (titleSize + 4) + 12;
 
-          // Динамический крупный масштаб строк под высоту карточки
           const bodyAvailH = cardH - (curY - y) - 16;
           const count = blk.rows.length;
           const rowStep = Math.min(104, Math.max(66, bodyAvailH / Math.max(1, count)));
@@ -1997,7 +2391,8 @@
 
     function renderCatManageList() {
       const box = document.getElementById('catManageList');
-      box.innerHTML = state.categories.map((c, idx) => `
+      const editable = state.categories.filter(c => c.id !== 'none');
+      box.innerHTML = editable.map((c, idx) => `
         <div class="manage-item">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
             <span style="font-size:20px;">${c.emoji}</span>
@@ -2054,17 +2449,20 @@
     });
 
     window.moveCat = (idx, dir) => {
+      const editable = state.categories.filter(c => c.id !== 'none');
+      const noneCat = state.categories.find(c => c.id === 'none');
       const to = idx + dir;
-      if (to < 0 || to >= state.categories.length) return;
-      const [item] = state.categories.splice(idx, 1);
-      state.categories.splice(to, 0, item);
+      if (to < 0 || to >= editable.length) return;
+      const [item] = editable.splice(idx, 1);
+      editable.splice(to, 0, item);
+      state.categories = noneCat ? [...editable, noneCat] : editable;
       saveState();
       renderCatManageList();
       render();
     };
 
     window.deleteCat = (id) => {
-      if (state.categories.length <= 1) return;
+      if (state.categories.length <= 2) return;
       state.categories = state.categories.filter(c => c.id !== id);
       state.poster.selectedCats = state.poster.selectedCats.filter(x => x !== id);
       saveState();
@@ -2186,7 +2584,8 @@
           const imported = JSON.parse(reader.result);
           if (imported && Array.isArray(imported.banks) && Array.isArray(imported.categories)) {
             state = imported;
-            if (!Array.isArray(state.mccList)) state.mccList = DEFAULT_MCC;
+            const hasRichMcc = Array.isArray(state.mccList) && state.mccList.some(x => x && x.banks && x.aliases);
+            if (!hasRichMcc) state.mccList = DEFAULT_MCC;
             saveState();
             renderMonthSelect();
             render();
