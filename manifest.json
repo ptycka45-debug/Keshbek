@@ -1,0 +1,25 @@
+{
+  "name": "Кэшбэк-навигатор",
+  "short_name": "Кэшбэк",
+  "description": "Персональный навигатор повышенного кэшбэка по банкам и категориям",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E7C5A8",
+  "theme_color": "#3D1E38",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234A2242'/%3E%3Cstop offset='100%25' stop-color='%23291125'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3C69F'/%3E%3Cstop offset='100%25' stop-color='%23D48C6A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g1)'/%3E%3Crect x='76' y='136' width='360' height='240' rx='36' fill='url(%23g2)'/%3E%3Crect x='76' y='184' width='360' height='44' fill='%233D1E38' opacity='0.28'/%3E%3Ccircle cx='356' cy='296' r='54' fill='%23B85A6A'/%3E%3Ctext x='356' y='314' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='56' fill='%23FFF9F3'%3E%25%3C/text%3E%3Crect x='114' y='276' width='120' height='22' rx='11' fill='%233D1E38' opacity='0.75'/%3E%3Crect x='114' y='312' width='80' height='18' rx='9' fill='%233D1E38' opacity='0.45'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234A2242'/%3E%3Cstop offset='100%25' stop-color='%23291125'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3C69F'/%3E%3Cstop offset='100%25' stop-color='%23D48C6A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' fill='url(%23g1)'/%3E%3Crect x='96' y='152' width='320' height='208' rx='32' fill='url(%23g2)'/%3E%3Crect x='96' y='194' width='320' height='38' fill='%233D1E38' opacity='0.28'/%3E%3Ccircle cx='344' cy='292' r='46' fill='%23B85A6A'/%3E%3Ctext x='344' y='308' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='48' fill='%23FFF9F3'%3E%25%3C/text%3E%3Crect x='128' y='274' width='108' height='20' rx='10' fill='%233D1E38' opacity='0.75'/%3E%3Crect x='128' y='306' width='72' height='16' rx='8' fill='%233D1E38' opacity='0.45'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
