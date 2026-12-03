@@ -809,6 +809,7 @@
 
     /* ================= БАЗОВЫЕ ДАННЫЕ ================= */
     const STORAGE_KEY = 'cashback_nav_pwa_v1';
+    const MCC_SCHEMA_VER = '2026_v3';
 
     const DEFAULT_BANKS = [
       { id: 'vtb', name: 'ВТБ', logo: 'vtb', color: '#002882', limit: '3 000 ₽/мес' },
@@ -841,18 +842,16 @@
       { id: 'none', name: 'Без кэшбэка (исключения)', emoji: '🚫', color: '#991B1B', note: 'ЖКХ, связь, переводы, налоги' }
     ];
 
-    /* Памятки по правилам из официальных PDF 6 банков */
     const BANK_MCC_NOTES = {
-      all_banks: 'Показана сводная база по 6 банкам (Т-Банк, Альфа, ВТБ, Ozon, ГПБ, ОТП). Ищите по коду или названию магазина на русском/английском (Фикс Прайс, М.Видео, ВБ, Озон, Леруа и др.).',
+      all_banks: 'База по 6 банкам (Т-Банк, Альфа, ВТБ, Ozon, ГПБ, ОТП). Ищите по коду или названию магазина (Фикс Прайс, Fix Price, М.Видео, ВБ, Озон, Леруа и др.).',
       tbank: 'Т-Банк (Black): округление кэшбэка в меньшую сторону до целого рубля. Часть касс М.Видео проходит по коду 5065 / 5719 и попадает в «Ремонт и мебель».',
       alfa: 'Альфа-Банк (офиц. PDF): экосистемные коды 3990 (Яндекс), 3991 (Сбер) и 3992 (Газпром) работают по конкретным сервисам. Без категории «Продукты/Кафе» за Яндекс Еду и Лавку 1% не начисляется. QR-коды и Сплит/Долями — без кэшбэка.',
       vtb: 'ВТБ (ред. 01.12.2026): за медицину (8011–8099) базовый 1% НЕ начисляется — нужна категория «Здоровье». Маркетплейсы (5262, 5300, 7278), ЖКХ (4900) и связь дают кэшбэк только при выборе соответствующей категории.',
       ozon: 'Ozon Банк (офиц. PDF): кэшбэк рублями не начисляется за покупки на самом Ozon / Ozon Travel и при оплате по QR-коду. В «Косметику» входит 5311 (универмаги), а салоны (7230) идут отдельно.',
-      gpb: 'Газпромбанк (Понятный + Умный кэшбэк): операции учитываются от 5 000 ₽ (округление до сотен в меньшую сторону). Пекарни (5462) идут в «Кафе/Фастфуд», техника (5732/5722) — в «Дом, дача и техника».',
+      gpb: 'Газпромбанк (Понятный + Умный кэшбэк): код 4900 (ЖКХ) не в исключениях (даёт базовый 1% от 5 000 ₽ или % по акциям ЖКХ). Пекарни (5462) идут в «Кафе/Фастфуд», техника (5732/5722) — в «Дом, дача и техника».',
       otp: 'ОТП Банк (дек. 2026): кэшбэк начисляется на суммы, кратные 100 ₽. Творчество и Цветы — 10%, Аптеки/Продукты/Техника/Маркетплейсы — 2%, ЖКХ (на сайте поставщика) — 3%. Коды 3990–3992 работают только по картам МИР. QR-коды без кэшбэка.'
     };
 
-    /* Сводная база MCC с русскими синонимами магазинов и правилами по 6 банкам */
     const DEFAULT_MCC = [
       // Супермаркеты, продукты, алкоголь, универмаги
       { code: '5411', title: 'Супермаркеты и продуктовые', catId: 'super',
@@ -1178,23 +1177,23 @@
         aliases: 'ремонт ноутбуков компьютеров телефонов сервисный центр',
         banks: { tbank: '1% (базовый)', alfa: 'Техника', vtb: '1% (базовый)', ozon: 'Дом и ремонт', gpb: '1% (базовый)', otp: '1% (базовый)' } },
 
-      // Исключения (без базового 1% или полные исключения)
-      { code: '4900', title: 'ЖКХ и коммунальные услуги', catId: 'none',
+      // ЖКХ и исключения
+      { code: '4900', title: 'ЖКХ и коммунальные услуги', catId: 'all',
         examples: 'Мосэнергосбыт, МособлЕИРЦ, квартплата, газ, вода, капремонт',
         aliases: 'мосэнергосбыт мособлеирц еирц жкх коммуналка квартплата свет газ вода',
-        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (если не выбрано ЖКХ)', vtb: 'Усл. исключение (только с кат. ЖКХ)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: 'ЖКХ (3% только на сайте поставщика)' } },
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (если не выбрано ЖКХ)', vtb: 'Усл. исключение (только с кат. ЖКХ)', ozon: '🚫 Исключение (0%)', gpb: '1% (базовый от 5 000 ₽) / акции ЖКХ', otp: 'ЖКХ (3% только на сайте поставщика)' } },
       { code: '4814', title: 'Мобильная связь и интернет', catId: 'none',
         examples: 'Пополнение МТС, Билайн, МегаФон, Теле2, Ростелеком, МГТС',
         aliases: 'мтс билайн мегафон теле2 ростелеком мгтс телефон интернет связь',
-        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: 'Усл. исключение (только с кат. Связь)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: 'Усл. исключение (только с кат. Связь)', ozon: '🚫 Исключение (0%)', gpb: '1% (базовый от 5 000 ₽)', otp: '🚫 Исключение (0%)' } },
       { code: '4812', title: 'Салоны связи и продажа телефонов', catId: 'none',
         examples: 'Офисы продаж МТС, Билайн, МегаФон, Теле2',
         aliases: 'салон связи мтс билайн мегафон теле2 симка',
-        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: '🚫 Полное исключение (0%)', ozon: '🚫 Исключение (0%)', gpb: '1% (базовый от 5 000 ₽)', otp: '🚫 Исключение (0%)' } },
       { code: '6300', title: 'Страхование (ОСАГО, КАСКО, ДМС)', catId: 'none',
         examples: 'Ингосстрах, Ресо, АльфаСтрахование, Т-Страхование, Сравни.ру',
         aliases: 'ингосстрах ресо осаго каско страховка страхование',
-        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: 'Усл. исключение (только с кат. Страхование)', ozon: '🚫 Исключение (0%)', gpb: '🚫 Исключение (0%)', otp: '🚫 Исключение (0%)' } },
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (0%)', vtb: 'Усл. исключение (только с кат. Страхование)', ozon: '🚫 Исключение (0%)', gpb: '1% (базовый от 5 000 ₽)', otp: '🚫 Исключение (0%)' } },
       { code: '9311', title: 'Налоги и сборы (ФНС)', catId: 'none',
         examples: 'Оплата налогов, патентов, пошлин на Госуслугах и nalog.ru',
         aliases: 'налоги фнс налог госуслуги пошлина',
@@ -1259,14 +1258,29 @@
       return list;
     }
 
+    function mergeMccWithDefaults(existingList) {
+      const map = new Map();
+      DEFAULT_MCC.forEach(item => map.set(item.code, item));
+      if (Array.isArray(existingList)) {
+        existingList.forEach(item => {
+          if (item && item.code && !map.has(item.code)) {
+            map.set(item.code, item);
+          }
+        });
+      }
+      return Array.from(map.values());
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.banks) && Array.isArray(parsed.categories)) {
-            const hasRichMcc = Array.isArray(parsed.mccList) && parsed.mccList.some(x => x && x.banks && x.aliases);
-            return {
+            const needUpgrade = parsed.mccSchemaVer !== MCC_SCHEMA_VER;
+            const mergedMcc = needUpgrade ? mergeMccWithDefaults(parsed.mccList) : (parsed.mccList || DEFAULT_MCC);
+            const st = {
+              mccSchemaVer: MCC_SCHEMA_VER,
               month: parsed.month || getCurrentMonthKey(),
               tab: parsed.tab || 'checkout',
               checkoutView: parsed.checkoutView || 'categories',
@@ -1278,7 +1292,7 @@
               selectedBankId: parsed.selectedBankId || parsed.banks[0]?.id || 'vtb',
               banks: parsed.banks,
               categories: parsed.categories,
-              mccList: hasRichMcc ? parsed.mccList : DEFAULT_MCC,
+              mccList: mergedMcc,
               rates: parsed.rates || {},
               poster: Object.assign({
                 mode: 'banks',
@@ -1291,12 +1305,17 @@
                 presets: {}
               }, parsed.poster || {})
             };
+            if (needUpgrade) {
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+            }
+            return st;
           }
         }
       } catch (e) {}
 
       const curM = getCurrentMonthKey();
       return {
+        mccSchemaVer: MCC_SCHEMA_VER,
         month: curM,
         tab: 'checkout',
         checkoutView: 'categories',
@@ -1318,7 +1337,7 @@
             t_vlad: { super: 3, pharm: 5, taxi: 5, all: 1 },
             ozon_sveta: { fastfood: 3, beauty: 5, health: 5, all: 1 },
             ozon_vlad: { fuel: 5, clothes: 5, taxi: 5 },
-            gpb: { fuel: 5, cafe: 5, taxi: 5 },
+            gpb: { fuel: 5, cafe: 5, taxi: 5, all: 1 },
             otp: { home: 5, fun: 10, beauty: 5 },
             sber: { cafe: 5, super: 2 }
           }
@@ -1342,6 +1361,7 @@
 
     function saveState() {
       try {
+        state.mccSchemaVer = MCC_SCHEMA_VER;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
     }
@@ -1698,7 +1718,7 @@
 
       let html = `
         <div class="search-row">
-          <input id="mccSearchIn" class="search-input" type="search" value="${(state.mccSearch || '').replace(/"/g, '&quot;')}" placeholder="М.Видео, Фикс Прайс, 5411 или банк..." />
+          <input id="mccSearchIn" class="search-input" type="search" value="${(state.mccSearch || '').replace(/"/g, '&quot;')}" placeholder="Фикс Прайс, М.Видео, 5411 или банк..." />
           <button class="filter-pill active" onclick="openMccModal()" type="button">+ Код</button>
         </div>
 
@@ -1856,12 +1876,7 @@
     });
 
     document.getElementById('resetMccBaseBtn').addEventListener('click', () => {
-      const map = new Map();
-      DEFAULT_MCC.forEach(item => map.set(item.code, item));
-      state.mccList.forEach(item => {
-        if (!map.has(item.code)) map.set(item.code, item);
-      });
-      state.mccList = Array.from(map.values());
+      state.mccList = mergeMccWithDefaults(state.mccList);
       saveState();
       closeModal('mccModal');
       render();
@@ -2584,8 +2599,7 @@
           const imported = JSON.parse(reader.result);
           if (imported && Array.isArray(imported.banks) && Array.isArray(imported.categories)) {
             state = imported;
-            const hasRichMcc = Array.isArray(state.mccList) && state.mccList.some(x => x && x.banks && x.aliases);
-            if (!hasRichMcc) state.mccList = DEFAULT_MCC;
+            state.mccList = mergeMccWithDefaults(state.mccList);
             saveState();
             renderMonthSelect();
             render();
