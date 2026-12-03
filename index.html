@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="Кэшбэк" />
   <title>Кэшбэк-навигатор</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234A2242'/%3E%3Cstop offset='100%25' stop-color='%23291125'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3C69F'/%3E%3Cstop offset='100%25' stop-color='%23D48C6A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g1)'/%3E%3Crect x='76' y='136' width='360' height='240' rx='36' fill='url(%23g2)'/%3E%3Crect x='76' y='184' width='360' height='44' fill='%233D1E38' opacity='0.28'/%3E%3Ccircle cx='356' cy='296' r='54' fill='%23B85A6A'/%3E%3Ctext x='356' y='314' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='56' fill='%23FFF9F3'%3E%25%3C/text%3E%3Crect x='114' y='276' width='120' height='22' rx='11' fill='%233D1E38' opacity='0.75'/%3E%3Crect x='114' y='312' width='80' height='18' rx='9' fill='%233D1E38' opacity='0.45'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234A2242'/%3E%3Cstop offset='100%25' stop-color='%23291125'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F3C69F'/%3E%3Cstop offset='100%25' stop-color='%23D48C6A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='url(%23g1)'/%3E%3Crect x='76' y='136' width='360' height='240' rx='36' fill='url(%23g2)'/%3E%3Crect x='76' y='184' width='360' height='44' fill='%233D1E38' opacity='0.28'/%3E%3Ccircle cx='356' cy='296' r='54' fill='%23B85A6A'/%3E%3Ctext x='356' y='314' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='56' fill='%23FFF9F3'%3E%25%3C/text%3E%3Crect x='114' y='276' width='120' height='22' rx='11' fill='%233D1E38' opacity='0.75'/%3E%3Crect x='114' y='312' width='80' height='18' rx='9' fill='%233D1E38' opacity='0.45'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
   <style>
     :root {
       --bg-sand: #E7C5A8;
@@ -370,7 +370,7 @@
     }
     .action-btn {
       flex: 1;
-      min-width: 110px;
+      min-width: 100px;
       background: var(--card-ivory);
       border: 1.5px solid var(--border-warm);
       color: var(--plum-text);
@@ -473,15 +473,41 @@
       border-color: var(--plum);
       box-shadow: 0 0 0 2px var(--plum);
     }
+    .accordion-box {
+      border-top: 1px solid #EAD0BC;
+      margin-top: 10px;
+      padding-top: 8px;
+    }
+    .accordion-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 6px 0;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--plum-text);
+      cursor: pointer;
+      text-align: left;
+    }
+    .accordion-body {
+      display: none;
+      padding-top: 6px;
+    }
+    .accordion-body.open {
+      display: block;
+    }
     .check-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .mini-pill {
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: 7px 11px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 700;
       border: 1.5px solid var(--border-warm);
@@ -503,12 +529,42 @@
     }
     .preview-img {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       height: auto;
       border-radius: 14px;
       display: block;
       margin: 0 auto;
       box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    /* Справочник MCC */
+    .mcc-badge {
+      background: var(--plum);
+      color: #FFF8F0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .mcc-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #F2DEC9;
+      color: var(--plum-text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 9px;
+      margin-top: 4px;
+    }
+    .mcc-examples {
+      font-size: 13px;
+      color: var(--plum-muted);
+      margin-top: 6px;
     }
 
     /* Нижняя навигация */
@@ -519,13 +575,13 @@
       border-top: 1.5px solid var(--border-warm);
       display: flex;
       justify-content: space-around;
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
       z-index: 40;
       box-shadow: 0 -4px 16px rgba(61, 30, 56, 0.12);
     }
     .nav-btn {
       flex: 1;
-      max-width: 160px;
+      max-width: 130px;
       border: none;
       background: transparent;
       color: var(--plum-muted);
@@ -533,9 +589,9 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      padding: 7px 6px;
-      border-radius: 15px;
-      font-size: 13px;
+      padding: 7px 4px;
+      border-radius: 14px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -543,7 +599,7 @@
       background: var(--plum);
       color: #FFF8F0;
     }
-    .nav-ico { font-size: 19px; line-height: 1; }
+    .nav-ico { font-size: 18px; line-height: 1; }
 
     /* Модальные окна */
     .modal-backdrop {
@@ -678,6 +734,10 @@
       <span class="nav-ico">🎛️</span>
       <span>Категории</span>
     </button>
+    <button class="nav-btn" data-tab="mcc" type="button">
+      <span class="nav-ico">🔢</span>
+      <span>MCC-коды</span>
+    </button>
     <button class="nav-btn" data-tab="poster" type="button">
       <span class="nav-ico">🖼️</span>
       <span>Шпаргалка</span>
@@ -734,6 +794,27 @@
     </div>
   </div>
 
+  <!-- Модалка добавления MCC -->
+  <div id="mccModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">Добавить свой MCC-код</div>
+        <button class="mini-icon-btn" onclick="closeModal('mccModal')" type="button">✕</button>
+      </div>
+      <div class="form-row">
+        <input id="mccCodeIn" type="text" inputmode="numeric" maxlength="4" placeholder="Код (напр. 5411)" style="width:120px;" />
+        <input id="mccTitleIn" type="text" placeholder="Название (напр. Супермаркеты)" style="flex:1;" />
+      </div>
+      <div class="form-row">
+        <select id="mccCatIn" style="flex:1;"></select>
+      </div>
+      <div class="form-row">
+        <input id="mccExIn" type="text" placeholder="Примеры магазинов (Пятёрочка, Магнит...)" style="flex:1;" />
+        <button id="saveMccBtn" class="action-btn primary" style="flex:0 0 auto;padding:10px 14px;" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Модалка резервной копии -->
   <div id="backupModal" class="modal-backdrop">
     <div class="modal-sheet">
@@ -742,7 +823,7 @@
         <button class="mini-icon-btn" onclick="closeModal('backupModal')" type="button">✕</button>
       </div>
       <p style="font-size:14px;color:var(--plum-muted);margin-top:0;">
-        Все данные хранятся прямо в памяти устройства и работают без интернета. Можно сохранить копию в файл JSON или перенести на другой телефон.
+        Все данные хранятся в памяти устройства и работают без интернета. Можно сохранить копию в файл JSON или перенести на другой телефон.
       </p>
       <div class="toolbar-row">
         <button id="exportJsonBtn" class="action-btn primary" type="button">💾 Скачать JSON</button>
@@ -766,19 +847,14 @@
     }
 
     function updateInstallButtonVisibility() {
-      if (isAppInstalled()) {
-        installBtn.classList.remove('visible');
-      } else if (deferredInstallPrompt) {
-        installBtn.classList.add('visible');
-      }
+      if (isAppInstalled()) installBtn.classList.remove('visible');
+      else if (deferredInstallPrompt) installBtn.classList.add('visible');
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      if (!isAppInstalled()) {
-        installBtn.classList.add('visible');
-      }
+      if (!isAppInstalled()) installBtn.classList.add('visible');
     });
 
     installBtn.addEventListener('click', async () => {
@@ -838,6 +914,36 @@
       { id: 'health', name: 'Медуслуги', emoji: '🩺', color: '#059669', note: 'Клиники, анализы, стоматология' }
     ];
 
+    const DEFAULT_MCC = [
+      { code: '5411', title: 'Супермаркеты и продуктовые', catId: 'super', examples: 'Пятёрочка, Магнит, Перекрёсток, ВкусВилл, Дикси, Лента, Ашан' },
+      { code: '5499', title: 'Специализированные продуктовые', catId: 'super', examples: 'Пекарни, мясные лавки, Красное&Белое, Бристоль, фермерские рынки' },
+      { code: '5912', title: 'Аптеки', catId: 'pharm', examples: 'Горздрав, Ригла, Столички, Аптека.ру, Еаптека, Планета Здоровья' },
+      { code: '5995', title: 'Зоомагазины и корма', catId: 'pets', examples: 'Четыре Лапы, Бетховен, Зоозавр, Старая Ферма' },
+      { code: '0742', title: 'Ветеринарные клиники', catId: 'pets', examples: 'Ветклиники, груминг, ветаптеки' },
+      { code: '5812', title: 'Кафе и рестораны', catId: 'cafe', examples: 'Рестораны, кофейни, Шоколадница, Яндекс Еда (рестораны)' },
+      { code: '5814', title: 'Фастфуд и быстрое питание', catId: 'fastfood', examples: 'Вкусно — и точка, Бургер Кинг, Rostic’s, Додо Пицца, Теремок' },
+      { code: '5651', title: 'Одежда для всей семьи', catId: 'clothes', examples: 'Gloria Jeans, O’STIN, Zarina, Lime, Sela, Снежная Королева' },
+      { code: '5661', title: 'Обувные магазины', catId: 'clothes', examples: 'Kari, Rendez-Vous, Эконика, Ralf Ringer' },
+      { code: '5691', title: 'Магазины мужской и женской одежды', catId: 'clothes', examples: 'Wildberries (оплата картой при получении), Befree, Love Republic' },
+      { code: '5977', title: 'Косметика и парфюмерия', catId: 'beauty', examples: 'Золотое Яблоко, Лэтуаль, Рив Гош, Подружка, Магнит Косметик' },
+      { code: '7230', title: 'Салоны красоты и парикмахерские', catId: 'beauty', examples: 'Парикмахерские, маникюрные студии, барбершопы' },
+      { code: '5200', title: 'Товары для дома и ремонта', catId: 'home', examples: 'Лемана ПРО (Леруа Мерлен), Оби, Петрович, ВсеИнструменты' },
+      { code: '5712', title: 'Мебель и интерьер', catId: 'home', examples: 'Hoff, Аскона, Диван.ру, Столплит' },
+      { code: '4121', title: 'Такси и лимузины', catId: 'taxi', examples: 'Яндекс Go (Такси), Ситимобил, Uber' },
+      { code: '4111', title: 'Общественный транспорт и электрички', catId: 'taxi', examples: 'Метро, Тройка, Стрелка, МЦД, пригородные электрички' },
+      { code: '5541', title: 'АЗС (заправки с оператором)', catId: 'fuel', examples: 'Лукойл, Газпромнефть, Роснефть, Татнефть, Яндекс Заправки' },
+      { code: '5542', title: 'Автоматические АЗС', catId: 'fuel', examples: 'Безоператорные заправки, колонки самообслуживания' },
+      { code: '5533', title: 'Автозапчасти и аксессуары', catId: 'fuel', examples: 'Exist, Autodoc, Авторусь, шиномонтаж' },
+      { code: '7832', title: 'Кинотеатры', catId: 'fun', examples: 'КАРО, Синема Парк, Формула Кино, Киномакс' },
+      { code: '7922', title: 'Театры, концерты, билеты', catId: 'fun', examples: 'Яндекс Афиша, Кассир.ру, МТС Live, театры' },
+      { code: '5732', title: 'Электроника и бытовая техника', catId: 'tech', examples: 'DNS, М.Видео, Эльдорадо, Ситилинк, re:Store' },
+      { code: '8011', title: 'Медицинские клиники и врачи', catId: 'health', examples: 'Медси, СМ-Клиника, Гемотест, Инвитро, Хеликс' },
+      { code: '8021', title: 'Стоматология', catId: 'health', examples: 'Частные стоматологические клиники' },
+      { code: '5262', title: 'Маркетплейсы (онлайн)', catId: 'all', examples: 'Ozon, Wildberries, Яндекс Маркет (часто не входят в повышенные)' },
+      { code: '5300', title: 'Оптовые клубы / гипермаркеты', catId: 'super', examples: 'METRO Cash & Carry (часто идёт отдельной категорией)' },
+      { code: '4900', title: 'ЖКХ и коммунальные услуги', catId: 'all', examples: 'Мосэнергосбыт, ЕИРЦ, квартплата (обычно без кэшбэка)' }
+    ];
+
     const POSTER_THEMES = [
       { id: 'winter', name: 'Зимняя ночь', bg1: '#0F2544', bg2: '#1C3F6E', card: '#F4F8FC', text: '#10243E', accent: '#E59A4C', title: '#F8C471', snow: true },
       { id: 'sand', name: 'Песок и бордо', bg1: '#E7C5A8', bg2: '#D8AD8A', card: '#FBF4EC', text: '#2B1426', accent: '#B85A6A', title: '#3D1E38', snow: false },
@@ -880,14 +986,18 @@
               checkoutView: parsed.checkoutView || 'categories',
               onlyActive: parsed.onlyActive !== undefined ? parsed.onlyActive : true,
               search: '',
+              mccSearch: '',
               selectedBankId: parsed.selectedBankId || parsed.banks[0]?.id || 'vtb',
               banks: parsed.banks,
               categories: parsed.categories,
+              mccList: Array.isArray(parsed.mccList) ? parsed.mccList : DEFAULT_MCC,
               rates: parsed.rates || {},
               poster: Object.assign({
                 mode: 'banks',
                 theme: 'sand',
                 cols: 3,
+                banksOpen: false,
+                catsOpen: true,
                 selectedBanks: parsed.banks.map(b => b.id),
                 selectedCats: parsed.categories.map(c => c.id),
                 presets: {}
@@ -904,9 +1014,11 @@
         checkoutView: 'categories',
         onlyActive: true,
         search: '',
+        mccSearch: '',
         selectedBankId: 'vtb',
         banks: DEFAULT_BANKS,
         categories: DEFAULT_CATEGORIES,
+        mccList: DEFAULT_MCC,
         rates: {
           [curM]: {
             vtb: { super: 3, pharm: 5, all: 1 },
@@ -925,6 +1037,8 @@
           mode: 'banks',
           theme: 'sand',
           cols: 3,
+          banksOpen: false,
+          catsOpen: true,
           selectedBanks: DEFAULT_BANKS.map(b => b.id),
           selectedCats: DEFAULT_CATEGORIES.map(c => c.id),
           presets: {}
@@ -1031,6 +1145,7 @@
       const main = document.getElementById('mainContent');
       if (state.tab === 'checkout') renderCheckout(main);
       else if (state.tab === 'setup') renderSetup(main);
+      else if (state.tab === 'mcc') renderMccTab(main);
       else renderPosterTab(main);
     }
 
@@ -1227,11 +1342,8 @@
     window.toggleBankCat = (bankId, catId) => {
       const mRates = getMonthRates();
       if (!mRates[bankId]) mRates[bankId] = {};
-      if (Number(mRates[bankId][catId] || 0) > 0) {
-        delete mRates[bankId][catId];
-      } else {
-        mRates[bankId][catId] = 5;
-      }
+      if (Number(mRates[bankId][catId] || 0) > 0) delete mRates[bankId][catId];
+      else mRates[bankId][catId] = 5;
       saveState();
       render();
     };
@@ -1265,9 +1377,107 @@
       showToast(`Скопировано из: ${formatMonthTitle(prevKey)}`);
     };
 
-    /* --- 3. ВКЛАДКА «ШПАРГАЛКА» (3:4) --- */
+    /* --- 3. ВКЛАДКА «СПРАВОЧНИК MCC» --- */
+    function renderMccTab(root) {
+      const q = (state.mccSearch || '').trim().toLowerCase();
+      const mRates = getMonthRates();
+
+      const filtered = state.mccList.filter(item => {
+        if (!q) return true;
+        const cat = state.categories.find(c => c.id === item.catId);
+        return item.code.includes(q) ||
+               item.title.toLowerCase().includes(q) ||
+               (item.examples || '').toLowerCase().includes(q) ||
+               (cat && cat.name.toLowerCase().includes(q));
+      });
+
+      let html = `
+        <div class="search-row">
+          <input id="mccSearchIn" class="search-input" type="search" value="${(state.mccSearch || '').replace(/"/g, '&quot;')}" placeholder="Код 5411, магазин или категория..." />
+          <button class="filter-pill active" onclick="openMccModal()" type="button">+ Код</button>
+        </div>
+      `;
+
+      if (!filtered.length) {
+        html += `<div class="card" style="text-align:center;color:var(--plum-muted);">MCC-код не найден. Нажмите «+ Код», чтобы добавить свой.</div>`;
+      } else {
+        filtered.forEach(item => {
+          const cat = state.categories.find(c => c.id === item.catId);
+          const offers = cat ? state.banks
+            .map(b => ({ bank: b, pct: Number(mRates[b.id]?.[cat.id] || 0) }))
+            .filter(x => x.pct > 0)
+            .sort((a, b) => b.pct - a.pct) : [];
+          const maxPct = offers.length ? offers[0].pct : 0;
+
+          html += `
+            <div class="card">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                <div style="min-width:0;">
+                  <div style="font-size:17px;font-weight:800;color:var(--plum-text);">${item.title}</div>
+                  ${cat ? `<div class="mcc-cat-pill">${cat.emoji} ${cat.name}</div>` : ''}
+                </div>
+                <div class="mcc-badge">${item.code}</div>
+              </div>
+              ${item.examples ? `<div class="mcc-examples">${item.examples}</div>` : ''}
+              ${offers.length ? `
+                <div class="badges-wrap" style="margin-top:10px;padding-top:9px;border-top:1px solid #EAD0BC;">
+                  ${offers.map(o => `
+                    <div class="bank-chip ${o.pct === maxPct ? 'top' : ''}">
+                      ${bankIconSvg(o.bank.logo, o.bank.color, 20)}
+                      <span>${o.bank.name}</span>
+                      <span class="chip-pct">${o.pct}%</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        });
+      }
+
+      root.innerHTML = html;
+      const mIn = document.getElementById('mccSearchIn');
+      if (mIn) {
+        mIn.addEventListener('input', (e) => {
+          state.mccSearch = e.target.value;
+          renderMccTab(root);
+          const again = document.getElementById('mccSearchIn');
+          if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+        });
+      }
+    }
+
+    window.openMccModal = () => {
+      document.getElementById('mccCodeIn').value = '';
+      document.getElementById('mccTitleIn').value = '';
+      document.getElementById('mccExIn').value = '';
+      document.getElementById('mccCatIn').innerHTML = state.categories
+        .map(c => `<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+      document.getElementById('mccModal').classList.add('open');
+    };
+
+    document.getElementById('saveMccBtn').addEventListener('click', () => {
+      const code = document.getElementById('mccCodeIn').value.trim();
+      const title = document.getElementById('mccTitleIn').value.trim();
+      if (!code || !title) {
+        showToast('Укажите 4-значный код и название');
+        return;
+      }
+      const catId = document.getElementById('mccCatIn').value;
+      const examples = document.getElementById('mccExIn').value.trim();
+      state.mccList.unshift({ code, title, catId, examples });
+      saveState();
+      closeModal('mccModal');
+      render();
+      showToast(`MCC ${code} добавлен`);
+    });
+
+    /* --- 4. ВКЛАДКА «ШПАРГАЛКА» (3:4) --- */
     function renderPosterTab(root) {
       const p = state.poster;
+      const banksOpen = Boolean(p.banksOpen);
+      const catsOpen = Boolean(p.catsOpen);
+
       const html = `
         <div class="card">
           <div style="font-size:15px;font-weight:800;margin-bottom:8px;">Пресеты (для себя и для сына):</div>
@@ -1302,27 +1512,41 @@
             `).join('')}
           </div>
 
-          <details style="margin-top:8px;">
-            <summary style="font-weight:800;font-size:14px;cursor:pointer;padding:4px 0;">
-              Выбрать банки (${p.selectedBanks.length} из ${state.banks.length})
-            </summary>
-            <div class="check-pills">
-              ${state.banks.map(b => `
-                <button class="mini-pill ${p.selectedBanks.includes(b.id) ? 'on' : ''}" onclick="togglePosterBank('${b.id}')" type="button">${b.name}</button>
-              `).join('')}
+          <!-- Раскрывающийся список банков (не сворачивается при клике по кнопкам) -->
+          <div class="accordion-box">
+            <button class="accordion-head" onclick="togglePosterAccordion('banksOpen')" type="button">
+              <span id="banksCountTitle">${banksOpen ? '▼' : '▶'} Выбрать банки (${p.selectedBanks.length} из ${state.banks.length})</span>
+            </button>
+            <div id="banksAccBody" class="accordion-body ${banksOpen ? 'open' : ''}">
+              <div style="display:flex;gap:6px;margin-bottom:6px;">
+                <button class="mini-pill" onclick="selectAllPosterBanks(true)" type="button">Выбрать все</button>
+                <button class="mini-pill" onclick="selectAllPosterBanks(false)" type="button">Снять все</button>
+              </div>
+              <div class="check-pills">
+                ${state.banks.map(b => `
+                  <button id="pb_${b.id}" class="mini-pill ${p.selectedBanks.includes(b.id) ? 'on' : ''}" onclick="togglePosterBank('${b.id}')" type="button">${b.name}</button>
+                `).join('')}
+              </div>
             </div>
-          </details>
+          </div>
 
-          <details style="margin-top:8px;">
-            <summary style="font-weight:800;font-size:14px;cursor:pointer;padding:4px 0;">
-              Выбрать категории (${p.selectedCats.length} из ${state.categories.length})
-            </summary>
-            <div class="check-pills">
-              ${state.categories.map(c => `
-                <button class="mini-pill ${p.selectedCats.includes(c.id) ? 'on' : ''}" onclick="togglePosterCat('${c.id}')" type="button">${c.emoji} ${c.name}</button>
-              `).join('')}
+          <!-- Раскрывающийся список категорий (не сворачивается при клике по кнопкам) -->
+          <div class="accordion-box">
+            <button class="accordion-head" onclick="togglePosterAccordion('catsOpen')" type="button">
+              <span id="catsCountTitle">${catsOpen ? '▼' : '▶'} Выбрать категории (${p.selectedCats.length} из ${state.categories.length})</span>
+            </button>
+            <div id="catsAccBody" class="accordion-body ${catsOpen ? 'open' : ''}">
+              <div style="display:flex;gap:6px;margin-bottom:6px;">
+                <button class="mini-pill" onclick="selectAllPosterCats(true)" type="button">Выбрать все</button>
+                <button class="mini-pill" onclick="selectAllPosterCats(false)" type="button">Снять все</button>
+              </div>
+              <div class="check-pills">
+                ${state.categories.map(c => `
+                  <button id="pc_${c.id}" class="mini-pill ${p.selectedCats.includes(c.id) ? 'on' : ''}" onclick="togglePosterCat('${c.id}')" type="button">${c.emoji} ${c.name}</button>
+                `).join('')}
+              </div>
             </div>
-          </details>
+          </div>
         </div>
 
         <div class="preview-box">
@@ -1334,28 +1558,76 @@
           <button class="action-btn" onclick="sharePosterPng()" type="button">📤 Отправить</button>
           <button class="action-btn" onclick="copyPosterPng()" type="button">📋 Копировать</button>
         </div>
-        <div style="text-align:center;font-size:13px;color:var(--plum-muted);">
-          Подсказка: в установленном приложении можно также удерживать палец на картинке и выбрать «Сохранить изображение».
-        </div>
       `;
 
       root.innerHTML = html;
       generatePosterImage();
     }
 
+    window.togglePosterAccordion = (key) => {
+      state.poster[key] = !state.poster[key];
+      saveState();
+      const isBanks = key === 'banksOpen';
+      const body = document.getElementById(isBanks ? 'banksAccBody' : 'catsAccBody');
+      const title = document.getElementById(isBanks ? 'banksCountTitle' : 'catsCountTitle');
+      if (body) body.classList.toggle('open', state.poster[key]);
+      if (title) {
+        title.textContent = isBanks
+          ? `${state.poster.banksOpen ? '▼' : '▶'} Выбрать банки (${state.poster.selectedBanks.length} из ${state.banks.length})`
+          : `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${state.poster.selectedCats.length} из ${state.categories.length})`;
+      }
+    };
+
     window.setPosterField = (key, val) => { state.poster[key] = val; saveState(); render(); };
+
     window.togglePosterBank = (id) => {
       const arr = state.poster.selectedBanks;
       const idx = arr.indexOf(id);
       if (idx >= 0) arr.splice(idx, 1); else arr.push(id);
-      saveState(); render();
+      saveState();
+      const btn = document.getElementById('pb_' + id);
+      if (btn) btn.classList.toggle('on', arr.includes(id));
+      const title = document.getElementById('banksCountTitle');
+      if (title) title.textContent = `${state.poster.banksOpen ? '▼' : '▶'} Выбрать банки (${arr.length} из ${state.banks.length})`;
+      generatePosterImage();
     };
+
+    window.selectAllPosterBanks = (all) => {
+      state.poster.selectedBanks = all ? state.banks.map(b => b.id) : [];
+      saveState();
+      state.banks.forEach(b => {
+        const btn = document.getElementById('pb_' + b.id);
+        if (btn) btn.classList.toggle('on', all);
+      });
+      const title = document.getElementById('banksCountTitle');
+      if (title) title.textContent = `${state.poster.banksOpen ? '▼' : '▶'} Выбрать банки (${state.poster.selectedBanks.length} из ${state.banks.length})`;
+      generatePosterImage();
+    };
+
     window.togglePosterCat = (id) => {
       const arr = state.poster.selectedCats;
       const idx = arr.indexOf(id);
       if (idx >= 0) arr.splice(idx, 1); else arr.push(id);
-      saveState(); render();
+      saveState();
+      const btn = document.getElementById('pc_' + id);
+      if (btn) btn.classList.toggle('on', arr.includes(id));
+      const title = document.getElementById('catsCountTitle');
+      if (title) title.textContent = `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${arr.length} из ${state.categories.length})`;
+      generatePosterImage();
     };
+
+    window.selectAllPosterCats = (all) => {
+      state.poster.selectedCats = all ? state.categories.map(c => c.id) : [];
+      saveState();
+      state.categories.forEach(c => {
+        const btn = document.getElementById('pc_' + c.id);
+        if (btn) btn.classList.toggle('on', all);
+      });
+      const title = document.getElementById('catsCountTitle');
+      if (title) title.textContent = `${state.poster.catsOpen ? '▼' : '▶'} Выбрать категории (${state.poster.selectedCats.length} из ${state.categories.length})`;
+      generatePosterImage();
+    };
+
     window.savePreset = (slot) => {
       state.poster.presets[slot] = {
         mode: state.poster.mode,
@@ -1367,19 +1639,21 @@
       saveState();
       showToast(slot === 'son' ? 'Пресет «Для сына» сохранён' : 'Пресет «Мой экран» сохранён');
     };
+
     window.applyPreset = (slot) => {
       const pr = state.poster.presets[slot];
       if (!pr) {
         showToast('Сначала настройте фильтры и нажмите «Сохр.»');
         return;
       }
-      Object.assign(state.poster, JSON.parse(JSON.stringify(pr)));
+      const keepOpen = { banksOpen: state.poster.banksOpen, catsOpen: state.poster.catsOpen };
+      Object.assign(state.poster, JSON.parse(JSON.stringify(pr)), keepOpen);
       saveState();
       render();
       showToast(slot === 'son' ? 'Загружен пресет «Для сына»' : 'Загружен пресет «Мой экран»');
     };
 
-    /* ================= ОТРИСОВКА КАРТИНКИ 3:4 (1200x1600) ================= */
+    /* ================= ОТРИСОВКА КАРТИНКИ 3:4 С КРУПНЫМ ШРИФТОМ ================= */
     function roundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -1411,7 +1685,7 @@
     function drawCanvasBankBadge(ctx, cx, cy, r, bank) {
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, cy, r + 5, 0, Math.PI * 2);
+      ctx.arc(cx, cy, r + 6, 0, Math.PI * 2);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
 
@@ -1430,25 +1704,25 @@
         ctx.fillStyle = '#002882';
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
         ctx.fillStyle = '#38BDF8';
-        [-10, 0, 10].forEach((dy, idx) => {
-          ctx.fillRect(cx - 18 - idx * 2, cy + dy - 3, 36, 6);
+        [-11, 0, 11].forEach((dy, idx) => {
+          ctx.fillRect(cx - 20 - idx * 2, cy + dy - 3.5, 40, 7);
         });
       } else if (bank.logo === 'alfa') {
         ctx.fillStyle = '#EF3124';
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
         ctx.fillStyle = '#FFF';
-        ctx.font = '900 34px sans-serif';
+        ctx.font = '900 38px sans-serif';
         ctx.fillText('А', cx, cy - 3);
-        ctx.fillRect(cx - 14, cy + 16, 28, 5);
+        ctx.fillRect(cx - 16, cy + 18, 32, 5.5);
       } else if (bank.logo === 'alfa_o') {
         ctx.fillStyle = '#FF6B00';
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
         ctx.beginPath();
-        ctx.arc(cx, cy + 2, 18, 0, Math.PI * 2);
+        ctx.arc(cx, cy + 2, 20, 0, Math.PI * 2);
         ctx.fillStyle = '#FFB703';
         ctx.fill();
         ctx.beginPath();
-        ctx.ellipse(cx + 6, cy - 17, 8, 4, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(cx + 6, cy - 19, 9, 4.5, -0.4, 0, Math.PI * 2);
         ctx.fillStyle = '#2DC653';
         ctx.fill();
       } else if (bank.logo === 'tbank') {
@@ -1456,37 +1730,37 @@
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
         ctx.fillStyle = '#1F2937';
         ctx.beginPath();
-        ctx.moveTo(cx - 18, cy - 18);
-        ctx.lineTo(cx + 18, cy - 18);
-        ctx.lineTo(cx + 18, cy + 3);
-        ctx.quadraticCurveTo(cx, cy + 22, cx, cy + 22);
-        ctx.quadraticCurveTo(cx - 18, cy + 3, cx - 18, cy + 3);
+        ctx.moveTo(cx - 20, cy - 20);
+        ctx.lineTo(cx + 20, cy - 20);
+        ctx.lineTo(cx + 20, cy + 4);
+        ctx.quadraticCurveTo(cx, cy + 24, cx, cy + 24);
+        ctx.quadraticCurveTo(cx - 20, cy + 4, cx - 20, cy + 4);
         ctx.fill();
         ctx.fillStyle = '#FFDD2D';
-        ctx.font = '900 26px sans-serif';
+        ctx.font = '900 28px sans-serif';
         ctx.fillText('Т', cx, cy + 2);
       } else if (bank.logo === 'ozon') {
         ctx.fillStyle = '#005BFF';
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
         ctx.fillStyle = '#FFF';
-        ctx.font = '900 20px sans-serif';
+        ctx.font = '900 22px sans-serif';
         ctx.fillText('OZON', cx, cy + 1);
       } else if (bank.logo === 'sber') {
         ctx.fillStyle = '#21A038';
         ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
         ctx.strokeStyle = '#FFF';
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 5.5;
         ctx.beginPath();
-        ctx.arc(cx, cy, 19, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 21, 0, Math.PI * 2);
         ctx.stroke();
         ctx.strokeStyle = '#FFDD2D';
         ctx.beginPath();
-        ctx.moveTo(cx - 9, cy);
-        ctx.lineTo(cx - 2, cy + 7);
-        ctx.lineTo(cx + 12, cy - 8);
+        ctx.moveTo(cx - 10, cy);
+        ctx.lineTo(cx - 2, cy + 8);
+        ctx.lineTo(cx + 13, cy - 9);
         ctx.stroke();
       } else {
-        ctx.font = '900 22px sans-serif';
+        ctx.font = '900 24px sans-serif';
         ctx.fillText(bank.name.slice(0, 3).toUpperCase(), cx, cy + 1);
       }
       ctx.restore();
@@ -1510,7 +1784,6 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Снежинки и боке для зимней темы
       if (theme.snow) {
         for (let i = 0; i < 45; i++) {
           const sx = (i * 271) % W;
@@ -1523,14 +1796,13 @@
         }
       }
 
-      // Заголовок
+      // Крупный заголовок
       const monthWord = formatMonthTitle(state.month).split(' ')[0].toUpperCase();
       ctx.textAlign = 'center';
       ctx.fillStyle = theme.title;
-      ctx.font = '900 64px sans-serif';
-      ctx.fillText(`КЭШБЭК НА ${monthWord}`, W / 2, 92);
+      ctx.font = '900 72px sans-serif';
+      ctx.fillText(`КЭШБЭК НА ${monthWord}`, W / 2, 96);
 
-      // Подготовка карточек
       const blocks = [];
       if (p.mode === 'banks') {
         state.banks.filter(b => p.selectedBanks.includes(b.id)).forEach(b => {
@@ -1539,9 +1811,7 @@
             .map(c => ({ icon: c.emoji, color: c.color, pct: Number(mRates[b.id]?.[c.id] || 0), label: c.name }))
             .filter(r => r.pct > 0)
             .sort((a, b) => b.pct - a.pct);
-          if (rows.length) {
-            blocks.push({ type: 'bank', bank: b, title: b.name, rows });
-          }
+          if (rows.length) blocks.push({ type: 'bank', bank: b, title: b.name, rows });
         });
       } else {
         state.categories.filter(c => p.selectedCats.includes(c.id)).forEach(c => {
@@ -1550,26 +1820,24 @@
             .map(b => ({ icon: '🏦', color: b.color, pct: Number(mRates[b.id]?.[c.id] || 0), label: b.name }))
             .filter(r => r.pct > 0)
             .sort((a, b) => b.pct - a.pct);
-          if (rows.length) {
-            blocks.push({ type: 'cat', cat: c, title: c.name, rows });
-          }
+          if (rows.length) blocks.push({ type: 'cat', cat: c, title: c.name, rows });
         });
       }
 
       if (!blocks.length) {
         ctx.fillStyle = theme.title;
-        ctx.font = '700 34px sans-serif';
+        ctx.font = '700 38px sans-serif';
         ctx.fillText('Нет выбранных категорий для отображения', W / 2, H / 2);
       } else {
         const cols = p.cols || 3;
-        const padX = 36;
-        const gapX = 24;
-        const gapY = 54;
+        const padX = 32;
+        const gapX = 22;
+        const gapY = 58;
         const cardW = (W - padX * 2 - gapX * (cols - 1)) / cols;
         const rowCount = Math.ceil(blocks.length / cols);
-        const topStart = 175;
-        const availH = H - topStart - 34;
-        const cardH = Math.min(640, (availH - gapY * (rowCount - 1)) / rowCount);
+        const topStart = 185;
+        const availH = H - topStart - 30;
+        const cardH = Math.min(660, (availH - gapY * (rowCount - 1)) / rowCount);
 
         blocks.forEach((blk, idx) => {
           const col = idx % cols;
@@ -1577,80 +1845,82 @@
           const x = padX + col * (cardW + gapX);
           const y = topStart + row * (cardH + gapY);
 
-          // Тень и основа карточки
           ctx.save();
           ctx.shadowColor = 'rgba(0,0,0,0.22)';
           ctx.shadowBlur = 18;
           ctx.shadowOffsetY = 8;
-          roundRect(ctx, x, y, cardW, cardH, 28);
+          roundRect(ctx, x, y, cardW, cardH, 30);
           ctx.fillStyle = theme.card;
           ctx.fill();
           ctx.restore();
 
-          // Выступающий круглый значок сверху
-          const badgeR = 36;
+          const badgeR = 40;
           if (blk.type === 'bank') {
             drawCanvasBankBadge(ctx, x + cardW / 2, y, badgeR, blk.bank);
           } else {
             ctx.beginPath();
-            ctx.arc(x + cardW / 2, y, badgeR + 5, 0, Math.PI * 2);
+            ctx.arc(x + cardW / 2, y, badgeR + 6, 0, Math.PI * 2);
             ctx.fillStyle = '#FFFFFF';
             ctx.fill();
             ctx.beginPath();
             ctx.arc(x + cardW / 2, y, badgeR, 0, Math.PI * 2);
             ctx.fillStyle = blk.cat.color || theme.accent;
             ctx.fill();
-            ctx.font = '34px sans-serif';
+            ctx.font = '38px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(blk.cat.emoji, x + cardW / 2, y + 2);
           }
 
-          // Заголовок карточки
+          // Крупный заголовок карточки
           ctx.fillStyle = theme.text;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'alphabetic';
-          ctx.font = cols === 4 ? '900 24px sans-serif' : '900 28px sans-serif';
-          const titleLines = wrapLines(ctx, blk.title, cardW - 24, 2);
-          let curY = y + 66;
+          const titleSize = cols === 4 ? 28 : 34;
+          ctx.font = `900 ${titleSize}px sans-serif`;
+          const titleLines = wrapLines(ctx, blk.title, cardW - 22, 2);
+          let curY = y + 76;
           titleLines.forEach((ln, li) => {
-            ctx.fillText(ln, x + cardW / 2, curY + li * 28);
+            ctx.fillText(ln, x + cardW / 2, curY + li * (titleSize + 4));
           });
-          curY += titleLines.length * 28 + 14;
+          curY += titleLines.length * (titleSize + 4) + 12;
 
-          // Список строк внутри карточки
-          const maxRows = Math.min(blk.rows.length, Math.floor((cardH - (curY - y) - 12) / 62));
-          const stepY = Math.min(76, (cardH - (curY - y) - 14) / Math.max(1, maxRows));
+          // Динамический крупный масштаб строк под высоту карточки
+          const bodyAvailH = cardH - (curY - y) - 16;
+          const count = blk.rows.length;
+          const rowStep = Math.min(104, Math.max(66, bodyAvailH / Math.max(1, count)));
+          const maxVisible = Math.max(1, Math.floor(bodyAvailH / rowStep));
 
-          for (let rIdx = 0; rIdx < maxRows; rIdx++) {
+          const boxS = cols === 4 ? 50 : 60;
+          const pctFont = cols === 4 ? 30 : 36;
+          const lblFont = cols === 4 ? 19 : 23;
+
+          for (let rIdx = 0; rIdx < Math.min(count, maxVisible); rIdx++) {
             const item = blk.rows[rIdx];
-            const iy = curY + rIdx * stepY;
+            const iy = curY + rIdx * rowStep;
 
-            // Цветной скруглённый квадрат слева
-            const boxS = cols === 4 ? 42 : 48;
-            roundRect(ctx, x + 16, iy, boxS, boxS, 14);
+            roundRect(ctx, x + 16, iy, boxS, boxS, 16);
             ctx.fillStyle = item.color || theme.accent;
             ctx.fill();
 
-            ctx.font = cols === 4 ? '22px sans-serif' : '25px sans-serif';
+            ctx.font = `${cols === 4 ? 26 : 32}px sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(item.icon, x + 16 + boxS / 2, iy + boxS / 2 + 1);
 
-            // Процент + название справа
-            const textX = x + 16 + boxS + 12;
-            const maxTextW = cardW - (boxS + 38);
+            const textX = x + 16 + boxS + 14;
+            const maxTextW = cardW - (boxS + 40);
             ctx.textAlign = 'left';
             ctx.textBaseline = 'alphabetic';
             ctx.fillStyle = theme.text;
-            ctx.font = cols === 4 ? '900 24px sans-serif' : '900 28px sans-serif';
-            ctx.fillText(`${item.pct}%`, textX, iy + 22);
+            ctx.font = `900 ${pctFont}px sans-serif`;
+            ctx.fillText(`${item.pct}%`, textX, iy + Math.round(pctFont * 0.85));
 
-            ctx.font = cols === 4 ? '600 15px sans-serif' : '600 17px sans-serif';
-            ctx.globalAlpha = 0.85;
+            ctx.font = `700 ${lblFont}px sans-serif`;
+            ctx.globalAlpha = 0.88;
             const subLines = wrapLines(ctx, item.label, maxTextW, 2);
             subLines.forEach((sl, si) => {
-              ctx.fillText(sl, textX, iy + 40 + si * 17);
+              ctx.fillText(sl, textX, iy + Math.round(pctFont * 0.85) + lblFont + 3 + si * (lblFont + 2));
             });
             ctx.globalAlpha = 1;
           }
@@ -1916,6 +2186,7 @@
           const imported = JSON.parse(reader.result);
           if (imported && Array.isArray(imported.banks) && Array.isArray(imported.categories)) {
             state = imported;
+            if (!Array.isArray(state.mccList)) state.mccList = DEFAULT_MCC;
             saveState();
             renderMonthSelect();
             render();
