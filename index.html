@@ -83,6 +83,23 @@
       font-size: 13px;
       color: #E7C5A8;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .remind-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #F59E0B;
+      color: #2B1426;
+      border: none;
+      border-radius: 9px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
     }
     .header-actions {
       display: flex;
@@ -282,7 +299,31 @@
     }
     .bank-cat-row:last-child { margin-bottom: 0; }
 
-    /* Настройка категорий */
+    /* Настройка категорий и прогресс выбора */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-ivory);
+      border: 1.5px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .progress-bar-bg {
+      height: 7px;
+      background: #EAD0BC;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: #16A34A;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
     .bank-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -317,31 +358,37 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .bank-tile-meta {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
     .bank-tile-count {
       font-size: 12px;
       font-weight: 800;
       background: rgba(61, 30, 56, 0.12);
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 8px;
-      flex-shrink: 0;
     }
     .bank-tile.active .bank-tile-count { background: rgba(255, 248, 240, 0.22); color: #FFF8F0; }
 
     .toolbar-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .action-btn {
       flex: 1;
-      min-width: 100px;
+      min-width: 90px;
       background: var(--card-ivory);
       border: 1.5px solid var(--border-warm);
       color: var(--plum-text);
       border-radius: 13px;
-      padding: 10px 10px;
-      font-size: 14px;
+      padding: 10px 8px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
     }
     .action-btn.primary { background: var(--plum); color: #FFF8F0; border-color: var(--plum); }
+    .action-btn.planner { background: #FFF7ED; border-color: #EA580C; color: #9A3412; }
 
     .cat-edit-row {
       display: flex;
@@ -380,6 +427,52 @@
       text-align: center;
       color: var(--plum-text);
       background: #FFF;
+    }
+
+    /* Умный помощник подбора (Planner) */
+    .planner-banner {
+      background: #FFF7ED;
+      border: 1.5px solid #FDBA74;
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #7C2D12;
+    }
+    .planner-offer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--card-cream);
+      border: 1.5px solid #EAD0BC;
+      margin-bottom: 7px;
+    }
+    .planner-offer-row.picked {
+      background: #F0FDF4;
+      border-color: #16A34A;
+    }
+    .planner-offer-row.dup {
+      background: #FFFBEB;
+      border-color: #F59E0B;
+    }
+    .tag-best {
+      font-size: 11px;
+      font-weight: 800;
+      background: #DCFCE7;
+      color: #166534;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .tag-dup {
+      font-size: 11px;
+      font-weight: 800;
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 2px 6px;
+      border-radius: 6px;
     }
 
     /* Вкладка Шпаргалка */
@@ -468,6 +561,19 @@
     .mcc-cat-pill.excl { background: #FEE2E2; color: #991B1B; }
     .mcc-cat-pill.cond { background: #FEF3C7; color: #92400E; }
     .mcc-examples { font-size: 13px; color: var(--plum-muted); margin-top: 6px; }
+    .user-note-box {
+      margin-top: 8px;
+      background: #FFFBEB;
+      border: 1px dashed #D97706;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: #78350F;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .mcc-filter-bar {
       display: flex;
       gap: 6px;
@@ -616,7 +722,7 @@
           </svg>
           <div style="min-width:0">
             <div class="brand-title">Кэшбэк-навигатор</div>
-            <div class="brand-sub" id="headerMonthLabel">Декабрь 2026</div>
+            <div class="brand-sub" id="headerSubBox"></div>
           </div>
         </div>
         <div class="header-actions">
@@ -694,10 +800,33 @@
       </div>
       <div class="form-row">
         <input id="bankLimitIn" type="text" placeholder="Лимит (напр. 3 000 ₽/мес)" style="flex:1;" />
+        <input id="bankPickDayIn" type="text" placeholder="День выбора (напр. 25)" style="width:130px;" />
         <input id="bankColorIn" type="color" value="#3D1E38" style="width:44px;height:42px;padding:3px;" />
-        <button id="saveBankFormBtn" class="action-btn primary" style="flex:0 0 auto;padding:10px 14px;" type="button">Добавить</button>
+      </div>
+      <div class="form-row">
+        <button id="saveBankFormBtn" class="action-btn primary" type="button">Добавить банк</button>
       </div>
       <div id="bankManageList" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Модалка личной заметки к MCC -->
+  <div id="noteModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title" id="noteModalTitle">Памятка по точке / коду</div>
+        <button class="mini-icon-btn" onclick="closeModal('noteModal')" type="button">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--plum-muted);margin-top:0;">
+        Запишите особенность конкретной кассы или магазина (например: <i>«Наш Фикс Прайс проходит как продукты»</i> или <i>«М.Видео в ТЦ бьёт 5065»</i>):
+      </p>
+      <div class="form-row">
+        <textarea id="mccUserNoteIn" rows="3" style="width:100%;" placeholder="Ваша личная заметка..."></textarea>
+      </div>
+      <div class="toolbar-row">
+        <button id="saveMccNoteBtn" class="action-btn primary" type="button">💾 Сохранить заметку</button>
+        <button id="clearMccNoteBtn" class="action-btn" type="button">🗑️ Удалить</button>
+      </div>
     </div>
   </div>
 
@@ -809,19 +938,19 @@
 
     /* ================= БАЗОВЫЕ ДАННЫЕ ================= */
     const STORAGE_KEY = 'cashback_nav_pwa_v1';
-    const MCC_SCHEMA_VER = '2026_v3';
+    const MCC_SCHEMA_VER = '2026_v5';
 
     const DEFAULT_BANKS = [
-      { id: 'vtb', name: 'ВТБ', logo: 'vtb', color: '#002882', limit: '3 000 ₽/мес' },
-      { id: 'alfa', name: 'Альфа', logo: 'alfa', color: '#EF3124', limit: '5 000 ₽/мес' },
-      { id: 'alfa_o', name: 'Альфа 🍊', logo: 'alfa_o', color: '#FF6B00', limit: 'Апельсинки' },
-      { id: 't_sveta', name: 'Т-банк (Света)', logo: 'tbank', color: '#FFDD2D', limit: '3 000 ₽/мес' },
-      { id: 't_vlad', name: 'Т-банк (Влад)', logo: 'tbank', color: '#EAB308', limit: '3 000 ₽/мес' },
-      { id: 'ozon_sveta', name: 'Озон (Света)', logo: 'ozon', color: '#005BFF', limit: '3 000 ₽/мес' },
-      { id: 'ozon_vlad', name: 'Озон (Влад)', logo: 'ozon', color: '#0046C7', limit: '3 000 ₽/мес' },
-      { id: 'gpb', name: 'Газпромбанк', logo: 'gpb', color: '#1B3B82', limit: '3 000 ₽/мес' },
-      { id: 'otp', name: 'ОТП', logo: 'otp', color: '#52AE30', limit: '3 000 ₽/мес' },
-      { id: 'sber', name: 'Сбер', logo: 'sber', color: '#21A038', limit: 'Спасибо' }
+      { id: 'vtb', name: 'ВТБ', logo: 'vtb', color: '#002882', limit: '3 000 ₽/мес', pickDay: '26' },
+      { id: 'alfa', name: 'Альфа', logo: 'alfa', color: '#EF3124', limit: '5 000 ₽/мес', pickDay: '25' },
+      { id: 'alfa_o', name: 'Альфа 🍊', logo: 'alfa_o', color: '#FF6B00', limit: 'Апельсинки', pickDay: '25' },
+      { id: 't_sveta', name: 'Т-банк (Света)', logo: 'tbank', color: '#FFDD2D', limit: '3 000 ₽/мес', pickDay: '25' },
+      { id: 't_vlad', name: 'Т-банк (Влад)', logo: 'tbank', color: '#EAB308', limit: '3 000 ₽/мес', pickDay: '25' },
+      { id: 'ozon_sveta', name: 'Озон (Света)', logo: 'ozon', color: '#005BFF', limit: '3 000 ₽/мес', pickDay: '1' },
+      { id: 'ozon_vlad', name: 'Озон (Влад)', logo: 'ozon', color: '#0046C7', limit: '3 000 ₽/мес', pickDay: '1' },
+      { id: 'gpb', name: 'Газпромбанк', logo: 'gpb', color: '#1B3B82', limit: '3 000 ₽/мес', pickDay: '1' },
+      { id: 'otp', name: 'ОТП', logo: 'otp', color: '#52AE30', limit: '3 000 ₽/мес', pickDay: '1' },
+      { id: 'sber', name: 'Сбер', logo: 'sber', color: '#21A038', limit: 'Спасибо', pickDay: '1' }
     ];
 
     const DEFAULT_CATEGORIES = [
@@ -839,7 +968,8 @@
       { id: 'fun', name: 'Развлечения и кино', emoji: '🎬', color: '#9333EA', note: 'Кино, театры, выставки' },
       { id: 'tech', name: 'Электроника', emoji: '📱', color: '#0284C7', note: 'Бытовая техника и гаджеты' },
       { id: 'health', name: 'Медуслуги', emoji: '🩺', color: '#059669', note: 'Клиники, анализы, стоматология' },
-      { id: 'none', name: 'Без кэшбэка (исключения)', emoji: '🚫', color: '#991B1B', note: 'ЖКХ, связь, переводы, налоги' }
+      { id: 'jkh', name: 'ЖКХ', emoji: '💡', color: '#0EA5E9', note: 'Коммунальные услуги (код 4900)' },
+      { id: 'none', name: 'Без кэшбэка (исключения)', emoji: '🚫', color: '#991B1B', note: 'Связь, переводы, налоги, штрафы' }
     ];
 
     const BANK_MCC_NOTES = {
@@ -848,12 +978,11 @@
       alfa: 'Альфа-Банк (офиц. PDF): экосистемные коды 3990 (Яндекс), 3991 (Сбер) и 3992 (Газпром) работают по конкретным сервисам. Без категории «Продукты/Кафе» за Яндекс Еду и Лавку 1% не начисляется. QR-коды и Сплит/Долями — без кэшбэка.',
       vtb: 'ВТБ (ред. 01.12.2026): за медицину (8011–8099) базовый 1% НЕ начисляется — нужна категория «Здоровье». Маркетплейсы (5262, 5300, 7278), ЖКХ (4900) и связь дают кэшбэк только при выборе соответствующей категории.',
       ozon: 'Ozon Банк (офиц. PDF): кэшбэк рублями не начисляется за покупки на самом Ozon / Ozon Travel и при оплате по QR-коду. В «Косметику» входит 5311 (универмаги), а салоны (7230) идут отдельно.',
-      gpb: 'Газпромбанк (Понятный + Умный кэшбэк): код 4900 (ЖКХ) не в исключениях (даёт базовый 1% от 5 000 ₽ или % по акциям ЖКХ). Пекарни (5462) идут в «Кафе/Фастфуд», техника (5732/5722) — в «Дом, дача и техника».',
+      gpb: 'Газпромбанк: по коду 4900 (ЖКХ) начисляет до 6% при выборе категории ЖКХ (иначе базовый 1% от 5 000 ₽). Пекарни (5462) идут в «Кафе/Фастфуд», техника (5732/5722) — в «Дом, дача и техника».',
       otp: 'ОТП Банк (дек. 2026): кэшбэк начисляется на суммы, кратные 100 ₽. Творчество и Цветы — 10%, Аптеки/Продукты/Техника/Маркетплейсы — 2%, ЖКХ (на сайте поставщика) — 3%. Коды 3990–3992 работают только по картам МИР. QR-коды без кэшбэка.'
     };
 
     const DEFAULT_MCC = [
-      // Супермаркеты, продукты, алкоголь, универмаги
       { code: '5411', title: 'Супермаркеты и продуктовые', catId: 'super',
         examples: 'Пятёрочка, Магнит, Перекрёсток, ВкусВилл, Дикси, Лента, Ашан, Глобус, Окей, Фикс Прайс (часть точек)',
         aliases: 'пятерочка перекресток вкусвилл ашан окей фикс прайс fix price да верный спар spar metro',
@@ -890,8 +1019,6 @@
         examples: 'ЦУМ, универмаги (в Ozon входит в Косметику, в ВТБ — в Дом и ремонт)',
         aliases: 'цум универмаг золотое яблоко',
         banks: { tbank: '1% (базовый)', alfa: 'Продукты / Супермаркеты', vtb: 'Дом и ремонт', ozon: 'Косметика', gpb: 'Прочие предприятия', otp: 'Продуктовые магазины (2%)' } },
-
-      // Маркетплейсы и экосистемы
       { code: '5262', title: 'Маркетплейсы (онлайн)', catId: 'all',
         examples: 'Озон (Ozon), Вайлдберриз (Wildberries), Яндекс Маркет, Мегамаркет',
         aliases: 'озон ozon вайлдберриз валдберис вб wb wildberries яндекс маркет мегамаркет маркетплейс',
@@ -920,8 +1047,6 @@
         examples: 'Сервисы и партнёры экосистемы Газпром',
         aliases: 'газпром экосистема',
         banks: { tbank: '1% (базовый)', alfa: 'Почти все категории Альфы', vtb: '1% (базовый)', ozon: '1% (базовый)', gpb: '1% (базовый)', otp: 'По сервису (только карты МИР)' } },
-
-      // Аптеки и медицина
       { code: '5912', title: 'Аптеки', catId: 'pharm',
         examples: 'Горздрав, Ригла, Столички, Аптека.ру, Еаптека, Планета Здоровья, Неофарм, Вита',
         aliases: 'горздрав ригла столички аптека ру еаптека планета здоровья неофарм вита самсон фарма 36.6',
@@ -958,8 +1083,6 @@
         examples: 'Салоны оптики и оправы',
         aliases: 'оптика очки',
         banks: { tbank: '1% (базовый)', alfa: 'Аптеки / Здоровье', vtb: 'Здоровье (иначе 0%!)', ozon: 'Медицинские клиники', gpb: '1% (базовый)', otp: 'Здоровье и медицина (5%)' } },
-
-      // Зоотовары
       { code: '5995', title: 'Зоомагазины и корма', catId: 'pets',
         examples: 'Четыре Лапы, Бетховен, Зоозавр, Старая Ферма, Петшоп (Petshop)',
         aliases: 'четыре лапы 4 лапы бетховен зоозавр старая ферма петшоп petshop зоомагазин корм кошка попугай',
@@ -968,8 +1091,6 @@
         examples: 'Белый Клык, Биоконтроль, ветклиники и груминг-салоны',
         aliases: 'белый клык биоконтроль ветеринар ветклиника груминг',
         banks: { tbank: 'Животные', alfa: 'Животные', vtb: 'Зоотовары', ozon: 'Вет клиники и зоомагазины', gpb: '1% (базовый)', otp: 'Животные (5%)' } },
-
-      // Кафе, рестораны, фастфуд
       { code: '5812', title: 'Кафе и рестораны', catId: 'cafe',
         examples: 'Шоколадница, Кофемания, Тануки, Якитория, Чайхона, доставка из ресторанов',
         aliases: 'шоколадница кофемания тануки якитория чайхона ресторан кафе кофейня',
@@ -986,8 +1107,6 @@
         examples: 'Вкусно — и точка, Бургер Кинг, Ростикс (KFC), Додо Пицца, Теремок, Крошка Картошка, Сбарро',
         aliases: 'вкусно и точка макдональдс бургер кинг ростикс кфс kfc додо пицца теремок крошка картошка шаурма',
         banks: { tbank: 'Фастфуд', alfa: 'Фастфуд', vtb: 'Кафе и рестораны', ozon: 'Фастфуд', gpb: 'Кафе, рестораны, фастфуд', otp: 'Фастфуд (5%)' } },
-
-      // Одежда, обувь, ювелирные
       { code: '5651', title: 'Одежда для всей семьи', catId: 'clothes',
         examples: 'Глория Джинс (Gloria Jeans), Остин (O’STIN), Зарина, Лайм, Села, Снежная Королева, Фандей',
         aliases: 'глория джинс остин ostin зарина лайм села снежная королева фандей funday одежда',
@@ -1020,8 +1139,6 @@
         examples: 'Соколов (Sokolov), Санлайт (Sunlight), 585 Золотой, Адамас, Бронницкий ювелир',
         aliases: 'соколов санлайт 585 золотой адамас бронницкий ювелир золото серебро часы',
         banks: { tbank: '1% (базовый)', alfa: 'Ювелирные изделия', vtb: 'Украшения и бижутерия', ozon: 'Ювелирные изделия', gpb: 'Ювелирные изделия', otp: 'Часы, ювелирные (5%)' } },
-
-      // Красота и косметика
       { code: '5977', title: 'Косметика и парфюмерия', catId: 'beauty',
         examples: 'Золотое Яблоко, Лэтуаль, Рив Гош, Подружка, Магнит Косметик, Ив Роше, Улыбка Радуги',
         aliases: 'золотое яблоко лэтуаль летуаль рив гош подружка магнит косметик ив роше улыбка радуги косметика духи',
@@ -1034,8 +1151,6 @@
         examples: 'Тайский массаж, СПА-центры, термы, WellPass',
         aliases: 'спа массаж термы баня',
         banks: { tbank: 'Красота', alfa: 'Красота', vtb: 'Красота', ozon: 'Салоны красоты и СПА', gpb: 'СПА, красота и косметика', otp: 'Здоровье и медицина (5%)' } },
-
-      // Дом, ремонт, дача, цветы
       { code: '5200', title: 'Товары для дома и ремонта', catId: 'home',
         examples: 'Лемана ПРО (Леруа Мерлен), Оби (OBI), Петрович, Максидом, ВсеИнструменты, Бауцентр',
         aliases: 'лемана про леруа мерлен оби петрович максидом все инструменты стройка ремонт',
@@ -1072,8 +1187,6 @@
         examples: 'Садовые питомники растений, оптовые цветочные базы',
         aliases: 'питомник растения цветы',
         banks: { tbank: 'Цветы', alfa: 'Цветы', vtb: 'Цветы', ozon: 'Цветы', gpb: '1% (базовый)', otp: 'Цветы (10%!)' } },
-
-      // Такси, транспорт, платные дороги
       { code: '4121', title: 'Такси и лимузины', catId: 'taxi',
         examples: 'Яндекс Go (Такси), Ситимобил, Максим, Убер (Uber)',
         aliases: 'яндекс такси го ситимобил максим убер',
@@ -1094,8 +1207,6 @@
         examples: 'Автодор (М-4, М-11, М-12, ЦКАД), транспондер T-pass, ЗСД',
         aliases: 'автодор м4 м11 м12 цкад транспондер зсд платная дорога',
         banks: { tbank: 'Платные дороги', alfa: 'Авто / Автоуслуги', vtb: 'Платные дороги', ozon: 'Транспорт', gpb: '1% (базовый)', otp: 'Транспорт (5%)' } },
-
-      // АЗС и авто
       { code: '5541', title: 'АЗС (заправки с оператором)', catId: 'fuel',
         examples: 'Лукойл, Газпромнефть, Роснефть, Татнефть, Нефтьмагистраль, Тебойл',
         aliases: 'лукойл газпромнефть роснефть татнефть нефтьмагистраль тебойл бензин заправка азс',
@@ -1120,8 +1231,6 @@
         examples: 'Парковки России (Моспаркинг), платные паркинги ТЦ и аэропортов',
         aliases: 'моспаркинг парковки россии парковка паркинг',
         banks: { tbank: '1% (базовый)', alfa: 'Авто / Автоуслуги', vtb: 'Платные дороги', ozon: 'Транспорт', gpb: 'Прочие предприятия', otp: 'Транспорт (5%)' } },
-
-      // Развлечения, кино, хобби, книги, спорт
       { code: '7832', title: 'Кинотеатры', catId: 'fun',
         examples: 'КАРО, Синема Парк, Формула Кино, Киномакс, Москино',
         aliases: 'каро синема парк формула кино киномакс москино кинотеатр билеты в кино',
@@ -1158,8 +1267,6 @@
         examples: 'Детский Мир, Мир Кубиков, Мосигра, Хобби Геймс',
         aliases: 'детский мир мир кубиков лего мосигра игрушки настольные игры',
         banks: { tbank: 'Детские товары', alfa: 'Детские товары', vtb: 'Детские товары', ozon: 'Товары для детей', gpb: 'Детские товары', otp: 'Детские товары (5%)' } },
-
-      // Электроника, бытовая техника и "плавающие" коды М.Видео
       { code: '5732', title: 'Электроника и бытовая техника', catId: 'tech',
         examples: 'ДНС (DNS), М.Видео, Эльдорадо, Ситилинк, Технопарк, re:Store',
         aliases: 'днс dns мвидео м видео м.видео эльдорадо ситилинк технопарк рестор электроника телефон ноутбук',
@@ -1176,12 +1283,10 @@
         examples: 'Сервисные центры ПК, смартфонов и ноутбуков',
         aliases: 'ремонт ноутбуков компьютеров телефонов сервисный центр',
         banks: { tbank: '1% (базовый)', alfa: 'Техника', vtb: '1% (базовый)', ozon: 'Дом и ремонт', gpb: '1% (базовый)', otp: '1% (базовый)' } },
-
-      // ЖКХ и исключения
-      { code: '4900', title: 'ЖКХ и коммунальные услуги', catId: 'all',
+      { code: '4900', title: 'ЖКХ и коммунальные услуги', catId: 'jkh',
         examples: 'Мосэнергосбыт, МособлЕИРЦ, квартплата, газ, вода, капремонт',
         aliases: 'мосэнергосбыт мособлеирц еирц жкх коммуналка квартплата свет газ вода',
-        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (если не выбрано ЖКХ)', vtb: 'Усл. исключение (только с кат. ЖКХ)', ozon: '🚫 Исключение (0%)', gpb: '1% (базовый от 5 000 ₽) / акции ЖКХ', otp: 'ЖКХ (3% только на сайте поставщика)' } },
+        banks: { tbank: '🚫 Исключение (0%)', alfa: '🚫 Исключение (если не выбрано ЖКХ)', vtb: 'Усл. исключение (только с кат. ЖКХ)', ozon: '🚫 Исключение (0%)', gpb: 'ЖКХ (до 6% при выборе категории)', otp: 'ЖКХ (3% только на сайте поставщика)' } },
       { code: '4814', title: 'Мобильная связь и интернет', catId: 'none',
         examples: 'Пополнение МТС, Билайн, МегаФон, Теле2, Ростелеком, МГТС',
         aliases: 'мтс билайн мегафон теле2 ростелеком мгтс телефон интернет связь',
@@ -1242,6 +1347,12 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
+    function getNextMonthKey() {
+      const d = new Date();
+      const next = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+      return `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}`;
+    }
+
     function formatMonthTitle(ym) {
       const months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
       const [y, m] = ym.split('-');
@@ -1260,15 +1371,32 @@
 
     function mergeMccWithDefaults(existingList) {
       const map = new Map();
-      DEFAULT_MCC.forEach(item => map.set(item.code, item));
+      DEFAULT_MCC.forEach(item => map.set(item.code, Object.assign({}, item)));
       if (Array.isArray(existingList)) {
         existingList.forEach(item => {
-          if (item && item.code && !map.has(item.code)) {
-            map.set(item.code, item);
+          if (item && item.code) {
+            if (map.has(item.code)) {
+              const base = map.get(item.code);
+              if (item.userNote) base.userNote = item.userNote;
+              if (item.catId) base.catId = item.catId;
+            } else {
+              map.set(item.code, item);
+            }
           }
         });
       }
       return Array.from(map.values());
+    }
+
+    function ensureDefaultCategories(existingCats) {
+      const list = Array.isArray(existingCats) ? [...existingCats] : [];
+      if (!list.some(c => c.id === 'jkh' || c.name.toLowerCase() === 'жкх')) {
+        const noneIdx = list.findIndex(c => c.id === 'none');
+        const jkhCat = { id: 'jkh', name: 'ЖКХ', emoji: '💡', color: '#0EA5E9', note: 'Коммунальные услуги (код 4900)' };
+        if (noneIdx >= 0) list.splice(noneIdx, 0, jkhCat);
+        else list.push(jkhCat);
+      }
+      return list;
     }
 
     function loadState() {
@@ -1279,11 +1407,13 @@
           if (parsed && Array.isArray(parsed.banks) && Array.isArray(parsed.categories)) {
             const needUpgrade = parsed.mccSchemaVer !== MCC_SCHEMA_VER;
             const mergedMcc = needUpgrade ? mergeMccWithDefaults(parsed.mccList) : (parsed.mccList || DEFAULT_MCC);
+            const mergedCats = ensureDefaultCategories(parsed.categories);
             const st = {
               mccSchemaVer: MCC_SCHEMA_VER,
               month: parsed.month || getCurrentMonthKey(),
               tab: parsed.tab || 'checkout',
               checkoutView: parsed.checkoutView || 'categories',
+              setupMode: parsed.setupMode || 'active',
               onlyActive: parsed.onlyActive !== undefined ? parsed.onlyActive : true,
               search: '',
               mccSearch: '',
@@ -1291,9 +1421,11 @@
               mccCatFilter: parsed.mccCatFilter || 'all_filter',
               selectedBankId: parsed.selectedBankId || parsed.banks[0]?.id || 'vtb',
               banks: parsed.banks,
-              categories: parsed.categories,
+              categories: mergedCats,
               mccList: mergedMcc,
               rates: parsed.rates || {},
+              confirmed: parsed.confirmed || {},
+              draftOffers: parsed.draftOffers || {},
               poster: Object.assign({
                 mode: 'banks',
                 theme: 'sand',
@@ -1301,7 +1433,7 @@
                 banksOpen: false,
                 catsOpen: true,
                 selectedBanks: parsed.banks.map(b => b.id),
-                selectedCats: parsed.categories.map(c => c.id),
+                selectedCats: mergedCats.map(c => c.id),
                 presets: {}
               }, parsed.poster || {})
             };
@@ -1319,6 +1451,7 @@
         month: curM,
         tab: 'checkout',
         checkoutView: 'categories',
+        setupMode: 'active',
         onlyActive: true,
         search: '',
         mccSearch: '',
@@ -1337,11 +1470,15 @@
             t_vlad: { super: 3, pharm: 5, taxi: 5, all: 1 },
             ozon_sveta: { fastfood: 3, beauty: 5, health: 5, all: 1 },
             ozon_vlad: { fuel: 5, clothes: 5, taxi: 5 },
-            gpb: { fuel: 5, cafe: 5, taxi: 5, all: 1 },
+            gpb: { fuel: 5, cafe: 5, taxi: 5, jkh: 6 },
             otp: { home: 5, fun: 10, beauty: 5 },
             sber: { cafe: 5, super: 2 }
           }
         },
+        confirmed: {
+          [curM]: { vtb: true, alfa: true, alfa_o: true, t_sveta: true, t_vlad: true, ozon_sveta: true, ozon_vlad: true, gpb: true, otp: true, sber: true }
+        },
+        draftOffers: {},
         poster: {
           mode: 'banks',
           theme: 'sand',
@@ -1358,6 +1495,7 @@
     let state = loadState();
     let editingCatId = null;
     let editingBankId = null;
+    let editingNoteCode = null;
 
     function saveState() {
       try {
@@ -1418,22 +1556,56 @@
       return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" style="flex-shrink:0;border-radius:8px;">${inner}</svg>`;
     }
 
-    function getMonthRates() {
-      if (!state.rates[state.month]) state.rates[state.month] = {};
-      return state.rates[state.month];
+    function getMonthRates(ym = state.month) {
+      if (!state.rates[ym]) state.rates[ym] = {};
+      return state.rates[ym];
     }
+
+    function isBankConfirmed(bankId, ym = state.month) {
+      if (state.confirmed[ym] && state.confirmed[ym][bankId] !== undefined) {
+        return Boolean(state.confirmed[ym][bankId]);
+      }
+      const bRates = getMonthRates(ym)[bankId] || {};
+      return Object.values(bRates).some(v => Number(v) > 0);
+    }
+
+    function renderHeaderSub() {
+      const box = document.getElementById('headerSubBox');
+      if (!box) return;
+      const nextM = getNextMonthKey();
+      const confirmedNextCount = state.banks.filter(b => isBankConfirmed(b.id, nextM)).length;
+      const showNextRemind = confirmedNextCount < state.banks.length;
+      const nextMonthShort = formatMonthTitle(nextM).split(' ')[0];
+
+      box.innerHTML = `
+        <span>${formatMonthTitle(state.month)}</span>
+        ${showNextRemind ? `
+          <button class="remind-pill" onclick="jumpToNextMonthSetup()" type="button" title="Выбрать категории на следующий месяц">
+            ⏳ ${nextMonthShort}: ${confirmedNextCount}/${state.banks.length}
+          </button>
+        ` : ''}
+      `;
+    }
+
+    window.jumpToNextMonthSetup = () => {
+      state.month = getNextMonthKey();
+      state.tab = 'setup';
+      saveState();
+      renderMonthSelect();
+      render();
+    };
 
     function renderMonthSelect() {
       const sel = document.getElementById('monthSelect');
       const opts = buildMonthOptions();
       if (!opts.includes(state.month)) opts.unshift(state.month);
       sel.innerHTML = opts.map(m => `<option value="${m}" ${m === state.month ? 'selected' : ''}>${formatMonthTitle(m)}</option>`).join('');
-      document.getElementById('headerMonthLabel').textContent = formatMonthTitle(state.month);
+      renderHeaderSub();
     }
 
     document.getElementById('monthSelect').addEventListener('change', (e) => {
       state.month = e.target.value;
-      document.getElementById('headerMonthLabel').textContent = formatMonthTitle(state.month);
+      renderHeaderSub();
       saveState();
       render();
     });
@@ -1447,6 +1619,7 @@
     });
 
     function render() {
+      renderHeaderSub();
       document.querySelectorAll('.nav-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === state.tab);
       });
@@ -1575,18 +1748,39 @@
     window.setCheckoutView = (v) => { state.checkoutView = v; saveState(); render(); };
     window.toggleOnlyActive = () => { state.onlyActive = !state.onlyActive; saveState(); render(); };
 
-    /* --- 2. ВКЛАДКА «КАТЕГОРИИ» (НАСТРОЙКА) --- */
+    /* --- 2. ВКЛАДКА «КАТЕГОРИИ» + УМНЫЙ ПОДБОР НА МЕСЯЦ --- */
     function renderSetup(root) {
       if (!state.banks.some(b => b.id === state.selectedBankId) && state.banks.length) {
         state.selectedBankId = state.banks[0].id;
       }
       const curBank = state.banks.find(b => b.id === state.selectedBankId);
       const mRates = getMonthRates();
-      const bRates = curBank ? (mRates[curBank.id] || {}) : {};
+      const confirmedCount = state.banks.filter(b => isBankConfirmed(b.id)).length;
+      const totalBanks = state.banks.length;
+      const pctDone = totalBanks ? Math.round((confirmedCount / totalBanks) * 100) : 0;
 
       let html = `
+        <div class="status-strip">
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:13px;font-weight:800;">
+              Выбрано на ${formatMonthTitle(state.month)}: ${confirmedCount} из ${totalBanks} карт
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:${pctDone}%;"></div>
+            </div>
+          </div>
+          <button class="mini-pill ${confirmedCount === totalBanks ? 'on' : ''}" onclick="confirmAllBanksMonth()" type="button">
+            ${confirmedCount === totalBanks ? '✅ Все готовы' : '✅ Отметить все'}
+          </button>
+        </div>
+
+        <div class="segmented">
+          <button class="seg-btn ${state.setupMode === 'active' ? 'active' : ''}" onclick="setSetupMode('active')" type="button">🎛️ Выбранные</button>
+          <button class="seg-btn ${state.setupMode === 'planner' ? 'active' : ''}" onclick="setSetupMode('planner')" type="button">🧠 Подбор на месяц</button>
+        </div>
+
         <div class="toolbar-row">
-          <button class="action-btn" onclick="copyFromPrevMonth()" type="button">📋 Из прошлого мес.</button>
+          <button class="action-btn" onclick="copyFromPrevMonth()" type="button">📋 Из прошлого</button>
           <button class="action-btn" onclick="openBankModal()" type="button">🏦 Банки (${state.banks.length})</button>
           <button class="action-btn" onclick="openCatModal()" type="button">🏷️ Категории (${state.categories.filter(c => c.id !== 'none').length})</button>
         </div>
@@ -1594,31 +1788,47 @@
         <div class="bank-grid">
           ${state.banks.map(b => {
             const cnt = Object.values(mRates[b.id] || {}).filter(v => Number(v) > 0).length;
+            const done = isBankConfirmed(b.id);
             return `
               <button class="bank-tile ${b.id === state.selectedBankId ? 'active' : ''}" onclick="selectSetupBank('${b.id}')" type="button">
                 <div class="bank-tile-left">
                   ${bankIconSvg(b.logo, b.color, 22)}
                   <span class="bank-tile-name">${b.name}</span>
                 </div>
-                <span class="bank-tile-count">${cnt}</span>
+                <div class="bank-tile-meta">
+                  <span style="font-size:12px;" title="${done ? 'Категории подтверждены' : 'Ожидает выбора'}">${done ? '✅' : '⏳'}</span>
+                  <span class="bank-tile-count">${cnt}</span>
+                </div>
               </button>
             `;
           }).join('')}
         </div>
       `;
 
-      if (curBank) {
+      if (state.setupMode === 'planner') {
+        html += renderSmartPlannerBlock(curBank);
+      } else if (curBank) {
+        const bRates = mRates[curBank.id] || {};
+        const done = isBankConfirmed(curBank.id);
         html += `
           <div class="card">
             <div class="bank-card-head">
-              <div style="display:flex;align-items:center;gap:9px;">
+              <div style="display:flex;align-items:center;gap:9px;min-width:0;">
                 ${bankIconSvg(curBank.logo, curBank.color, 28)}
-                <div>
+                <div style="min-width:0;">
                   <div style="font-size:17px;font-weight:800;">${curBank.name}</div>
-                  ${curBank.limit ? `<div style="font-size:12px;color:var(--plum-muted);">Лимит: ${curBank.limit}</div>` : ''}
+                  <div style="font-size:12px;color:var(--plum-muted);">
+                    ${curBank.limit ? `Лимит: ${curBank.limit}` : ''}
+                    ${curBank.pickDay ? ` · Выбор с ${curBank.pickDay}-го` : ''}
+                  </div>
                 </div>
               </div>
-              <button class="mini-pill" onclick="clearBankRates('${curBank.id}')" type="button">Очистить</button>
+              <div style="display:flex;gap:5px;flex-shrink:0;">
+                <button class="mini-pill ${done ? 'on' : ''}" onclick="toggleBankConfirmed('${curBank.id}')" type="button">
+                  ${done ? '✅ Выбрано' : '⏳ Ждёт'}
+                </button>
+                <button class="mini-pill" onclick="clearBankRates('${curBank.id}')" type="button">Очистить</button>
+              </div>
             </div>
             ${state.categories.filter(c => c.id !== 'none').map(cat => {
               const val = Number(bRates[cat.id] || 0);
@@ -1647,15 +1857,187 @@
       root.innerHTML = html;
     }
 
+    function renderSmartPlannerBlock(curBank) {
+      const ym = state.month;
+      if (!state.draftOffers[ym]) state.draftOffers[ym] = {};
+      const monthDraft = state.draftOffers[ym];
+
+      // Находим максимальный предложенный % по каждой категории среди всех банков
+      const bestByCat = {};
+      Object.entries(monthDraft).forEach(([bId, offers]) => {
+        (offers || []).forEach(o => {
+          const pct = Number(o.pct || 0);
+          if (!bestByCat[o.catId] || pct > bestByCat[o.catId].pct) {
+            bestByCat[o.catId] = { pct, bankId: bId };
+          }
+        });
+      });
+
+      const curOffers = curBank ? (monthDraft[curBank.id] || []) : [];
+      const catOpts = state.categories.filter(c => c.id !== 'none').map(c =>
+        `<option value="${c.id}">${c.emoji} ${c.name}</option>`
+      ).join('');
+
+      let totalPicked = 0;
+      Object.values(monthDraft).forEach(arr => {
+        (arr || []).forEach(o => { if (o.picked) totalPicked++; });
+      });
+
+      return `
+        <div class="planner-banner">
+          <b>🧠 Умный подбор на ${formatMonthTitle(ym)}:</b> впишите сюда все категории, которые предложили банки в своих приложениях. Отметьте галочками лучшие — программа сама предупредит о дублях и перенесёт выбор в рабочую таблицу!
+        </div>
+
+        ${curBank ? `
+          <div class="card">
+            <div class="bank-card-head">
+              <div style="display:flex;align-items:center;gap:8px;">
+                ${bankIconSvg(curBank.logo, curBank.color, 26)}
+                <div style="font-size:16px;font-weight:800;">Предложения: ${curBank.name}</div>
+              </div>
+              <span class="bank-limit-tag">Выбрано: ${curOffers.filter(o => o.picked).length}</span>
+            </div>
+
+            <div class="form-row">
+              <select id="planCatIn" style="flex:1;">${catOpts}</select>
+              <input id="planPctIn" type="number" inputmode="decimal" step="0.5" value="5" style="width:68px;text-align:center;font-weight:800;" />
+              <button class="action-btn primary" style="flex:0 0 auto;padding:10px 12px;" onclick="addPlannerOffer('${curBank.id}')" type="button">+ В пул</button>
+            </div>
+
+            ${curOffers.length ? curOffers.map((o, idx) => {
+              const cat = state.categories.find(c => c.id === o.catId);
+              if (!cat) return '';
+              const best = bestByCat[o.catId];
+              const isBest = best && best.pct === Number(o.pct);
+              // Проверяем, выбрана ли эта же категория в другом банке с таким же или большим %
+              const betterOtherBank = Object.entries(monthDraft).find(([otherBId, list]) =>
+                otherBId !== curBank.id && (list || []).some(x => x.catId === o.catId && x.picked && Number(x.pct) >= Number(o.pct))
+              );
+              const otherBankObj = betterOtherBank ? state.banks.find(b => b.id === betterOtherBank[0]) : null;
+
+              return `
+                <div class="planner-offer-row ${o.picked ? 'picked' : ''} ${otherBankObj ? 'dup' : ''}">
+                  <div class="check-area" onclick="togglePlannerPick('${curBank.id}', ${idx})">
+                    <div class="custom-check">${o.picked ? '✓' : ''}</div>
+                    <span style="font-size:18px;">${cat.emoji}</span>
+                    <div style="min-width:0;">
+                      <div style="font-size:14px;font-weight:800;">${cat.name} — ${o.pct}%</div>
+                      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;">
+                        ${isBest ? `<span class="tag-best">🏆 Максимум среди всех</span>` : `<span style="font-size:11px;color:var(--plum-muted);">Есть ${best.pct}% в др. банке</span>`}
+                        ${otherBankObj ? `<span class="tag-dup">⚠️ Уже взято в ${otherBankObj.name}</span>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <button class="mini-icon-btn" onclick="removePlannerOffer('${curBank.id}', ${idx})" type="button">✕</button>
+                </div>
+              `;
+            }).join('') : `<div class="empty-hint">Добавьте выше варианты, которые предложил ${curBank.name}</div>`}
+          </div>
+        ` : ''}
+
+        <div class="toolbar-row">
+          <button class="action-btn primary" onclick="applyPlannerToMonth()" type="button">
+            ✅ Применить выбранное (${totalPicked}) на ${formatMonthTitle(ym)}
+          </button>
+          <button class="action-btn" onclick="clearPlannerMonth()" type="button">🗑️ Очистить пул</button>
+        </div>
+      `;
+    }
+
+    window.setSetupMode = (m) => { state.setupMode = m; saveState(); render(); };
     window.selectSetupBank = (id) => { state.selectedBankId = id; saveState(); render(); };
+
+    window.toggleBankConfirmed = (bankId) => {
+      if (!state.confirmed[state.month]) state.confirmed[state.month] = {};
+      const nextVal = !isBankConfirmed(bankId);
+      state.confirmed[state.month][bankId] = nextVal;
+      saveState();
+      render();
+      showToast(nextVal ? 'Банк отмечен как выбранный ✅' : 'Отметка снята ⏳');
+    };
+
+    window.confirmAllBanksMonth = () => {
+      if (!state.confirmed[state.month]) state.confirmed[state.month] = {};
+      state.banks.forEach(b => { state.confirmed[state.month][b.id] = true; });
+      saveState();
+      render();
+      showToast(`Все карты на ${formatMonthTitle(state.month)} отмечены ✅`);
+    };
+
+    window.addPlannerOffer = (bankId) => {
+      const catId = document.getElementById('planCatIn')?.value;
+      const pct = parseFloat(String(document.getElementById('planPctIn')?.value || '0').replace(',', '.'));
+      if (!catId || !pct || pct <= 0) return;
+      if (!state.draftOffers[state.month]) state.draftOffers[state.month] = {};
+      if (!state.draftOffers[state.month][bankId]) state.draftOffers[state.month][bankId] = [];
+      const list = state.draftOffers[state.month][bankId];
+      const exist = list.find(x => x.catId === catId);
+      if (exist) exist.pct = pct;
+      else list.push({ catId, pct, picked: false });
+      saveState();
+      render();
+    };
+
+    window.togglePlannerPick = (bankId, idx) => {
+      const item = state.draftOffers[state.month]?.[bankId]?.[idx];
+      if (!item) return;
+      item.picked = !item.picked;
+      saveState();
+      render();
+    };
+
+    window.removePlannerOffer = (bankId, idx) => {
+      const list = state.draftOffers[state.month]?.[bankId];
+      if (!list) return;
+      list.splice(idx, 1);
+      saveState();
+      render();
+    };
+
+    window.applyPlannerToMonth = () => {
+      const monthDraft = state.draftOffers[state.month] || {};
+      const mRates = getMonthRates();
+      if (!state.confirmed[state.month]) state.confirmed[state.month] = {};
+      let appliedBanks = 0;
+
+      Object.entries(monthDraft).forEach(([bankId, offers]) => {
+        const pickedList = (offers || []).filter(o => o.picked);
+        if (pickedList.length > 0) {
+          mRates[bankId] = {};
+          pickedList.forEach(o => { mRates[bankId][o.catId] = Number(o.pct); });
+          state.confirmed[state.month][bankId] = true;
+          appliedBanks++;
+        }
+      });
+
+      if (!appliedBanks) {
+        showToast('Сначала отметьте галочкой нужные предложения');
+        return;
+      }
+      state.setupMode = 'active';
+      saveState();
+      render();
+      showToast(`Категории применены для ${appliedBanks} карт!`);
+    };
+
+    window.clearPlannerMonth = () => {
+      state.draftOffers[state.month] = {};
+      saveState();
+      render();
+      showToast('Пул подбора очищен');
+    };
+
     window.toggleBankCat = (bankId, catId) => {
       const mRates = getMonthRates();
       if (!mRates[bankId]) mRates[bankId] = {};
       if (Number(mRates[bankId][catId] || 0) > 0) delete mRates[bankId][catId];
       else mRates[bankId][catId] = 5;
+      if (!state.confirmed[state.month]) state.confirmed[state.month] = {};
+      state.confirmed[state.month][bankId] = Object.keys(mRates[bankId]).length > 0;
       saveState();
       render();
     };
+
     window.updateRatePct = (bankId, catId, val) => {
       const num = parseFloat(String(val).replace(',', '.'));
       const mRates = getMonthRates();
@@ -1665,13 +2047,17 @@
       saveState();
       render();
     };
+
     window.clearBankRates = (bankId) => {
       const mRates = getMonthRates();
       mRates[bankId] = {};
+      if (!state.confirmed[state.month]) state.confirmed[state.month] = {};
+      state.confirmed[state.month][bankId] = false;
       saveState();
       render();
       showToast('Категории банка очищены');
     };
+
     window.copyFromPrevMonth = () => {
       const [y, m] = state.month.split('-').map(Number);
       const prevD = new Date(y, m - 2, 1);
@@ -1686,12 +2072,13 @@
       showToast(`Скопировано из: ${formatMonthTitle(prevKey)}`);
     };
 
-    /* --- 3. ВКЛАДКА «СПРАВОЧНИК MCC» ПО 6 БАНКАМ --- */
+    /* --- 3. ВКЛАДКА «СПРАВОЧНИК MCC» + ЛИЧНЫЕ ПАМЯТКИ --- */
     function renderMccTab(root) {
       const q = (state.mccSearch || '').trim().toLowerCase();
       const bankFilter = state.mccBankFilter || 'all_banks';
       const catFilter = state.mccCatFilter || 'all_filter';
       const mRates = getMonthRates();
+      const notedCount = state.mccList.filter(x => (x.userNote || '').trim().length > 0).length;
 
       const bankTabs = [
         { id: 'all_banks', label: '🌐 Все банки' },
@@ -1704,7 +2091,8 @@
       ];
 
       const filtered = state.mccList.filter(item => {
-        if (catFilter !== 'all_filter' && item.catId !== catFilter) return false;
+        if (catFilter === 'noted_only' && !(item.userNote || '').trim()) return false;
+        if (catFilter !== 'all_filter' && catFilter !== 'noted_only' && item.catId !== catFilter) return false;
         if (!q) return true;
         const cat = state.categories.find(c => c.id === item.catId);
         const bankRuleText = item.banks ? Object.values(item.banks).join(' ').toLowerCase() : '';
@@ -1712,13 +2100,14 @@
                item.title.toLowerCase().includes(q) ||
                (item.examples || '').toLowerCase().includes(q) ||
                (item.aliases || '').toLowerCase().includes(q) ||
+               (item.userNote || '').toLowerCase().includes(q) ||
                (cat && cat.name.toLowerCase().includes(q)) ||
                bankRuleText.includes(q);
       });
 
       let html = `
         <div class="search-row">
-          <input id="mccSearchIn" class="search-input" type="search" value="${(state.mccSearch || '').replace(/"/g, '&quot;')}" placeholder="Фикс Прайс, М.Видео, 5411 или банк..." />
+          <input id="mccSearchIn" class="search-input" type="search" value="${(state.mccSearch || '').replace(/"/g, '&quot;')}" placeholder="Фикс Прайс, М.Видео, 5411 или заметка..." />
           <button class="filter-pill active" onclick="openMccModal()" type="button">+ Код</button>
         </div>
 
@@ -1732,6 +2121,7 @@
 
         <div class="mcc-filter-bar">
           <button class="mini-pill ${catFilter === 'all_filter' ? 'on' : ''}" onclick="setMccCatFilter('all_filter')" type="button">Все (${state.mccList.length})</button>
+          <button class="mini-pill ${catFilter === 'noted_only' ? 'on' : ''}" onclick="setMccCatFilter('noted_only')" type="button">📝 С заметками (${notedCount})</button>
           <button class="mini-pill ${catFilter === 'none' ? 'on' : ''}" onclick="setMccCatFilter('none')" type="button">🚫 Исключения</button>
           ${state.categories.filter(c => c.id !== 'none').map(c => `
             <button class="mini-pill ${catFilter === c.id ? 'on' : ''}" onclick="setMccCatFilter('${c.id}')" type="button">${c.emoji} ${c.name}</button>
@@ -1740,7 +2130,7 @@
       `;
 
       if (!filtered.length) {
-        html += `<div class="card" style="text-align:center;color:var(--plum-muted);">MCC-код или магазин не найден. Нажмите «+ Код», чтобы добавить свой.</div>`;
+        html += `<div class="card" style="text-align:center;color:var(--plum-muted);">Ничего не найдено. Нажмите «+ Код», чтобы добавить код, или снимите фильтр.</div>`;
       } else {
         filtered.forEach(item => {
           const cat = state.categories.find(c => c.id === item.catId);
@@ -1763,10 +2153,19 @@
                     ? `<div class="mcc-cat-pill ${isExcl ? 'excl' : (isCond ? 'cond' : '')}">${specificRule}</div>`
                     : (cat ? `<div class="mcc-cat-pill ${isExcl ? 'excl' : ''}">${cat.emoji} ${cat.name}</div>` : '')
                   }
+                  <button class="mini-pill" style="padding:3px 8px;font-size:12px;margin-top:4px;" onclick="openNoteModal('${item.code}')" type="button">
+                    ${item.userNote ? '✏️ Изм. заметку' : '📝 Заметка'}
+                  </button>
                 </div>
                 <div class="mcc-badge ${isExcl ? 'excl' : (isCond ? 'cond' : '')}">${item.code}</div>
               </div>
               ${item.examples ? `<div class="mcc-examples">${item.examples}</div>` : ''}
+              ${item.userNote ? `
+                <div class="user-note-box">
+                  <span>📌 <b>Моё:</b> ${item.userNote}</span>
+                  <button style="border:none;background:transparent;font-weight:800;color:#92400E;cursor:pointer;" onclick="openNoteModal('${item.code}')" type="button">✏️</button>
+                </div>
+              ` : ''}
               ${bankFilter === 'all_banks' && item.banks ? `
                 <div style="margin-top:8px;padding-top:8px;border-top:1px dashed #EAD0BC;font-size:12px;color:var(--plum-muted);line-height:1.5;">
                   <b>Т:</b> ${item.banks.tbank} · <b>Альфа:</b> ${item.banks.alfa} · <b>ВТБ:</b> ${item.banks.vtb}<br/>
@@ -1801,17 +2200,41 @@
       }
     }
 
-    window.setMccBankFilter = (bankKey) => {
-      state.mccBankFilter = bankKey;
-      saveState();
-      render();
+    window.setMccBankFilter = (bankKey) => { state.mccBankFilter = bankKey; saveState(); render(); };
+    window.setMccCatFilter = (catId) => { state.mccCatFilter = catId; saveState(); render(); };
+
+    window.openNoteModal = (code) => {
+      const item = state.mccList.find(x => x.code === code);
+      if (!item) return;
+      editingNoteCode = code;
+      document.getElementById('noteModalTitle').textContent = `Заметка к MCC ${code}`;
+      document.getElementById('mccUserNoteIn').value = item.userNote || '';
+      document.getElementById('noteModal').classList.add('open');
     };
 
-    window.setMccCatFilter = (catId) => {
-      state.mccCatFilter = catId;
-      saveState();
+    document.getElementById('saveMccNoteBtn').addEventListener('click', () => {
+      if (!editingNoteCode) return;
+      const item = state.mccList.find(x => x.code === editingNoteCode);
+      if (item) {
+        item.userNote = document.getElementById('mccUserNoteIn').value.trim();
+        saveState();
+      }
+      closeModal('noteModal');
       render();
-    };
+      showToast('Памятка сохранена');
+    });
+
+    document.getElementById('clearMccNoteBtn').addEventListener('click', () => {
+      if (!editingNoteCode) return;
+      const item = state.mccList.find(x => x.code === editingNoteCode);
+      if (item) {
+        delete item.userNote;
+        saveState();
+      }
+      closeModal('noteModal');
+      render();
+      showToast('Памятка удалена');
+    });
 
     window.openMccModal = () => {
       document.getElementById('mccCodeIn').value = '';
@@ -2066,7 +2489,7 @@
       showToast(slot === 'son' ? 'Загружен пресет «Для сына»' : 'Загружен пресет «Мой экран»');
     };
 
-    /* ================= ОТРИСОВКА КАРТИНКИ 3:4 С КРУПНЫМ ШРИФТОМ ================= */
+    /* ================= ОТРИСОВКА КАРТИНКИ 3:4 ================= */
     function roundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -2391,6 +2814,7 @@
       document.getElementById(id).classList.remove('open');
       editingCatId = null;
       editingBankId = null;
+      editingNoteCode = null;
     };
 
     window.openCatModal = () => {
@@ -2488,9 +2912,10 @@
     window.openBankModal = () => {
       editingBankId = null;
       document.getElementById('bankModalTitle').textContent = 'Управление банками';
-      document.getElementById('saveBankFormBtn').textContent = 'Добавить';
+      document.getElementById('saveBankFormBtn').textContent = 'Добавить банк';
       document.getElementById('bankNameIn').value = '';
       document.getElementById('bankLimitIn').value = '';
+      document.getElementById('bankPickDayIn').value = '';
       renderBankManageList();
       document.getElementById('bankModal').classList.add('open');
     };
@@ -2503,7 +2928,9 @@
             ${bankIconSvg(b.logo, b.color, 26)}
             <div style="min-width:0;">
               <div style="font-weight:700;font-size:15px;">${b.name}</div>
-              ${b.limit ? `<div style="font-size:12px;color:var(--plum-muted);">Лимит: ${b.limit}</div>` : ''}
+              <div style="font-size:12px;color:var(--plum-muted);">
+                ${b.limit ? `Лимит: ${b.limit}` : ''}${b.pickDay ? ` · Выбор с ${b.pickDay}-го` : ''}
+              </div>
             </div>
           </div>
           <div style="display:flex;gap:4px;">
@@ -2525,6 +2952,7 @@
       document.getElementById('bankNameIn').value = b.name;
       document.getElementById('bankLogoIn').value = b.logo || 'card';
       document.getElementById('bankLimitIn').value = b.limit || '';
+      document.getElementById('bankPickDayIn').value = b.pickDay || '';
       document.getElementById('bankColorIn').value = b.color || '#3D1E38';
     };
 
@@ -2533,21 +2961,23 @@
       if (!name) return;
       const logo = document.getElementById('bankLogoIn').value;
       const limit = document.getElementById('bankLimitIn').value.trim();
+      const pickDay = document.getElementById('bankPickDayIn').value.trim();
       const color = document.getElementById('bankColorIn').value;
 
       if (editingBankId) {
         const b = state.banks.find(x => x.id === editingBankId);
-        if (b) Object.assign(b, { name, logo, limit, color });
+        if (b) Object.assign(b, { name, logo, limit, pickDay, color });
         editingBankId = null;
         document.getElementById('bankModalTitle').textContent = 'Управление банками';
-        document.getElementById('saveBankFormBtn').textContent = 'Добавить';
+        document.getElementById('saveBankFormBtn').textContent = 'Добавить банк';
       } else {
         const newId = 'bank_' + Date.now();
-        state.banks.push({ id: newId, name, logo, limit, color });
+        state.banks.push({ id: newId, name, logo, limit, pickDay, color });
         state.poster.selectedBanks.push(newId);
       }
       document.getElementById('bankNameIn').value = '';
       document.getElementById('bankLimitIn').value = '';
+      document.getElementById('bankPickDayIn').value = '';
       saveState();
       renderBankManageList();
       render();
@@ -2599,7 +3029,10 @@
           const imported = JSON.parse(reader.result);
           if (imported && Array.isArray(imported.banks) && Array.isArray(imported.categories)) {
             state = imported;
+            state.categories = ensureDefaultCategories(state.categories);
             state.mccList = mergeMccWithDefaults(state.mccList);
+            if (!state.confirmed) state.confirmed = {};
+            if (!state.draftOffers) state.draftOffers = {};
             saveState();
             renderMonthSelect();
             render();
