@@ -388,7 +388,6 @@
       text-align: center;
     }
     .action-btn.primary { background: var(--plum); color: #FFF8F0; border-color: var(--plum); }
-    .action-btn.planner { background: #FFF7ED; border-color: #EA580C; color: #9A3412; }
 
     .cat-edit-row {
       display: flex;
@@ -416,6 +415,32 @@
       background: #FFF;
     }
     .cat-edit-row.selected .custom-check { background: var(--plum); border-color: var(--plum); }
+
+    /* Мини-бейджи других банков прямо на плашке категории */
+    .other-banks-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .mini-bank-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: #F2DEC9;
+      color: var(--plum-text);
+      border: 1px solid #E2BFA3;
+    }
+    .mini-bank-tag b {
+      color: var(--terracotta);
+      font-weight: 800;
+    }
+
     .pct-box { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .pct-input {
       width: 64px;
@@ -427,52 +452,6 @@
       text-align: center;
       color: var(--plum-text);
       background: #FFF;
-    }
-
-    /* Умный помощник подбора (Planner) */
-    .planner-banner {
-      background: #FFF7ED;
-      border: 1.5px solid #FDBA74;
-      border-radius: 16px;
-      padding: 11px 13px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      color: #7C2D12;
-    }
-    .planner-offer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: var(--card-cream);
-      border: 1.5px solid #EAD0BC;
-      margin-bottom: 7px;
-    }
-    .planner-offer-row.picked {
-      background: #F0FDF4;
-      border-color: #16A34A;
-    }
-    .planner-offer-row.dup {
-      background: #FFFBEB;
-      border-color: #F59E0B;
-    }
-    .tag-best {
-      font-size: 11px;
-      font-weight: 800;
-      background: #DCFCE7;
-      color: #166534;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-    .tag-dup {
-      font-size: 11px;
-      font-weight: 800;
-      background: #FEF3C7;
-      color: #92400E;
-      padding: 2px 6px;
-      border-radius: 6px;
     }
 
     /* Вкладка Шпаргалка */
@@ -1413,7 +1392,6 @@
               month: parsed.month || getCurrentMonthKey(),
               tab: parsed.tab || 'checkout',
               checkoutView: parsed.checkoutView || 'categories',
-              setupMode: parsed.setupMode || 'active',
               onlyActive: parsed.onlyActive !== undefined ? parsed.onlyActive : true,
               search: '',
               mccSearch: '',
@@ -1425,7 +1403,6 @@
               mccList: mergedMcc,
               rates: parsed.rates || {},
               confirmed: parsed.confirmed || {},
-              draftOffers: parsed.draftOffers || {},
               poster: Object.assign({
                 mode: 'banks',
                 theme: 'sand',
@@ -1451,7 +1428,6 @@
         month: curM,
         tab: 'checkout',
         checkoutView: 'categories',
-        setupMode: 'active',
         onlyActive: true,
         search: '',
         mccSearch: '',
@@ -1478,7 +1454,6 @@
         confirmed: {
           [curM]: { vtb: true, alfa: true, alfa_o: true, t_sveta: true, t_vlad: true, ozon_sveta: true, ozon_vlad: true, gpb: true, otp: true, sber: true }
         },
-        draftOffers: {},
         poster: {
           mode: 'banks',
           theme: 'sand',
@@ -1748,7 +1723,7 @@
     window.setCheckoutView = (v) => { state.checkoutView = v; saveState(); render(); };
     window.toggleOnlyActive = () => { state.onlyActive = !state.onlyActive; saveState(); render(); };
 
-    /* --- 2. ВКЛАДКА «КАТЕГОРИИ» + УМНЫЙ ПОДБОР НА МЕСЯЦ --- */
+    /* --- 2. ВКЛАДКА «КАТЕГОРИИ» С ВИЗУАЛЬНОЙ ПОДСКАЗКОЙ ДРУГИХ БАНКОВ --- */
     function renderSetup(root) {
       if (!state.banks.some(b => b.id === state.selectedBankId) && state.banks.length) {
         state.selectedBankId = state.banks[0].id;
@@ -1772,11 +1747,6 @@
           <button class="mini-pill ${confirmedCount === totalBanks ? 'on' : ''}" onclick="confirmAllBanksMonth()" type="button">
             ${confirmedCount === totalBanks ? '✅ Все готовы' : '✅ Отметить все'}
           </button>
-        </div>
-
-        <div class="segmented">
-          <button class="seg-btn ${state.setupMode === 'active' ? 'active' : ''}" onclick="setSetupMode('active')" type="button">🎛️ Выбранные</button>
-          <button class="seg-btn ${state.setupMode === 'planner' ? 'active' : ''}" onclick="setSetupMode('planner')" type="button">🧠 Подбор на месяц</button>
         </div>
 
         <div class="toolbar-row">
@@ -1805,9 +1775,7 @@
         </div>
       `;
 
-      if (state.setupMode === 'planner') {
-        html += renderSmartPlannerBlock(curBank);
-      } else if (curBank) {
+      if (curBank) {
         const bRates = mRates[curBank.id] || {};
         const done = isBankConfirmed(curBank.id);
         html += `
@@ -1833,12 +1801,32 @@
             ${state.categories.filter(c => c.id !== 'none').map(cat => {
               const val = Number(bRates[cat.id] || 0);
               const isOn = val > 0;
+
+              // Собираем другие банки, у которых эта категория уже выбрана в этом месяце
+              const otherSelected = state.banks
+                .filter(ob => ob.id !== curBank.id && Number(mRates[ob.id]?.[cat.id] || 0) > 0)
+                .map(ob => ({ bank: ob, pct: Number(mRates[ob.id][cat.id]) }))
+                .sort((a, b) => b.pct - a.pct);
+
               return `
                 <div class="cat-edit-row ${isOn ? 'selected' : ''}">
                   <div class="check-area" onclick="toggleBankCat('${curBank.id}', '${cat.id}')">
                     <div class="custom-check">${isOn ? '✓' : ''}</div>
                     <span style="font-size:19px;">${cat.emoji}</span>
-                    <span style="font-size:15px;font-weight:700;">${cat.name}</span>
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-size:15px;font-weight:700;">${cat.name}</div>
+                      ${otherSelected.length ? `
+                        <div class="other-banks-mini">
+                          ${otherSelected.map(item => `
+                            <span class="mini-bank-tag">
+                              ${bankIconSvg(item.bank.logo, item.bank.color, 13)}
+                              <span>${item.bank.name}</span>
+                              <b>${item.pct}%</b>
+                            </span>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
                   </div>
                   ${isOn ? `
                     <div class="pct-box">
@@ -1857,94 +1845,6 @@
       root.innerHTML = html;
     }
 
-    function renderSmartPlannerBlock(curBank) {
-      const ym = state.month;
-      if (!state.draftOffers[ym]) state.draftOffers[ym] = {};
-      const monthDraft = state.draftOffers[ym];
-
-      // Находим максимальный предложенный % по каждой категории среди всех банков
-      const bestByCat = {};
-      Object.entries(monthDraft).forEach(([bId, offers]) => {
-        (offers || []).forEach(o => {
-          const pct = Number(o.pct || 0);
-          if (!bestByCat[o.catId] || pct > bestByCat[o.catId].pct) {
-            bestByCat[o.catId] = { pct, bankId: bId };
-          }
-        });
-      });
-
-      const curOffers = curBank ? (monthDraft[curBank.id] || []) : [];
-      const catOpts = state.categories.filter(c => c.id !== 'none').map(c =>
-        `<option value="${c.id}">${c.emoji} ${c.name}</option>`
-      ).join('');
-
-      let totalPicked = 0;
-      Object.values(monthDraft).forEach(arr => {
-        (arr || []).forEach(o => { if (o.picked) totalPicked++; });
-      });
-
-      return `
-        <div class="planner-banner">
-          <b>🧠 Умный подбор на ${formatMonthTitle(ym)}:</b> впишите сюда все категории, которые предложили банки в своих приложениях. Отметьте галочками лучшие — программа сама предупредит о дублях и перенесёт выбор в рабочую таблицу!
-        </div>
-
-        ${curBank ? `
-          <div class="card">
-            <div class="bank-card-head">
-              <div style="display:flex;align-items:center;gap:8px;">
-                ${bankIconSvg(curBank.logo, curBank.color, 26)}
-                <div style="font-size:16px;font-weight:800;">Предложения: ${curBank.name}</div>
-              </div>
-              <span class="bank-limit-tag">Выбрано: ${curOffers.filter(o => o.picked).length}</span>
-            </div>
-
-            <div class="form-row">
-              <select id="planCatIn" style="flex:1;">${catOpts}</select>
-              <input id="planPctIn" type="number" inputmode="decimal" step="0.5" value="5" style="width:68px;text-align:center;font-weight:800;" />
-              <button class="action-btn primary" style="flex:0 0 auto;padding:10px 12px;" onclick="addPlannerOffer('${curBank.id}')" type="button">+ В пул</button>
-            </div>
-
-            ${curOffers.length ? curOffers.map((o, idx) => {
-              const cat = state.categories.find(c => c.id === o.catId);
-              if (!cat) return '';
-              const best = bestByCat[o.catId];
-              const isBest = best && best.pct === Number(o.pct);
-              // Проверяем, выбрана ли эта же категория в другом банке с таким же или большим %
-              const betterOtherBank = Object.entries(monthDraft).find(([otherBId, list]) =>
-                otherBId !== curBank.id && (list || []).some(x => x.catId === o.catId && x.picked && Number(x.pct) >= Number(o.pct))
-              );
-              const otherBankObj = betterOtherBank ? state.banks.find(b => b.id === betterOtherBank[0]) : null;
-
-              return `
-                <div class="planner-offer-row ${o.picked ? 'picked' : ''} ${otherBankObj ? 'dup' : ''}">
-                  <div class="check-area" onclick="togglePlannerPick('${curBank.id}', ${idx})">
-                    <div class="custom-check">${o.picked ? '✓' : ''}</div>
-                    <span style="font-size:18px;">${cat.emoji}</span>
-                    <div style="min-width:0;">
-                      <div style="font-size:14px;font-weight:800;">${cat.name} — ${o.pct}%</div>
-                      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;">
-                        ${isBest ? `<span class="tag-best">🏆 Максимум среди всех</span>` : `<span style="font-size:11px;color:var(--plum-muted);">Есть ${best.pct}% в др. банке</span>`}
-                        ${otherBankObj ? `<span class="tag-dup">⚠️ Уже взято в ${otherBankObj.name}</span>` : ''}
-                      </div>
-                    </div>
-                  </div>
-                  <button class="mini-icon-btn" onclick="removePlannerOffer('${curBank.id}', ${idx})" type="button">✕</button>
-                </div>
-              `;
-            }).join('') : `<div class="empty-hint">Добавьте выше варианты, которые предложил ${curBank.name}</div>`}
-          </div>
-        ` : ''}
-
-        <div class="toolbar-row">
-          <button class="action-btn primary" onclick="applyPlannerToMonth()" type="button">
-            ✅ Применить выбранное (${totalPicked}) на ${formatMonthTitle(ym)}
-          </button>
-          <button class="action-btn" onclick="clearPlannerMonth()" type="button">🗑️ Очистить пул</button>
-        </div>
-      `;
-    }
-
-    window.setSetupMode = (m) => { state.setupMode = m; saveState(); render(); };
     window.selectSetupBank = (id) => { state.selectedBankId = id; saveState(); render(); };
 
     window.toggleBankConfirmed = (bankId) => {
@@ -1962,69 +1862,6 @@
       saveState();
       render();
       showToast(`Все карты на ${formatMonthTitle(state.month)} отмечены ✅`);
-    };
-
-    window.addPlannerOffer = (bankId) => {
-      const catId = document.getElementById('planCatIn')?.value;
-      const pct = parseFloat(String(document.getElementById('planPctIn')?.value || '0').replace(',', '.'));
-      if (!catId || !pct || pct <= 0) return;
-      if (!state.draftOffers[state.month]) state.draftOffers[state.month] = {};
-      if (!state.draftOffers[state.month][bankId]) state.draftOffers[state.month][bankId] = [];
-      const list = state.draftOffers[state.month][bankId];
-      const exist = list.find(x => x.catId === catId);
-      if (exist) exist.pct = pct;
-      else list.push({ catId, pct, picked: false });
-      saveState();
-      render();
-    };
-
-    window.togglePlannerPick = (bankId, idx) => {
-      const item = state.draftOffers[state.month]?.[bankId]?.[idx];
-      if (!item) return;
-      item.picked = !item.picked;
-      saveState();
-      render();
-    };
-
-    window.removePlannerOffer = (bankId, idx) => {
-      const list = state.draftOffers[state.month]?.[bankId];
-      if (!list) return;
-      list.splice(idx, 1);
-      saveState();
-      render();
-    };
-
-    window.applyPlannerToMonth = () => {
-      const monthDraft = state.draftOffers[state.month] || {};
-      const mRates = getMonthRates();
-      if (!state.confirmed[state.month]) state.confirmed[state.month] = {};
-      let appliedBanks = 0;
-
-      Object.entries(monthDraft).forEach(([bankId, offers]) => {
-        const pickedList = (offers || []).filter(o => o.picked);
-        if (pickedList.length > 0) {
-          mRates[bankId] = {};
-          pickedList.forEach(o => { mRates[bankId][o.catId] = Number(o.pct); });
-          state.confirmed[state.month][bankId] = true;
-          appliedBanks++;
-        }
-      });
-
-      if (!appliedBanks) {
-        showToast('Сначала отметьте галочкой нужные предложения');
-        return;
-      }
-      state.setupMode = 'active';
-      saveState();
-      render();
-      showToast(`Категории применены для ${appliedBanks} карт!`);
-    };
-
-    window.clearPlannerMonth = () => {
-      state.draftOffers[state.month] = {};
-      saveState();
-      render();
-      showToast('Пул подбора очищен');
     };
 
     window.toggleBankCat = (bankId, catId) => {
@@ -3032,7 +2869,6 @@
             state.categories = ensureDefaultCategories(state.categories);
             state.mccList = mergeMccWithDefaults(state.mccList);
             if (!state.confirmed) state.confirmed = {};
-            if (!state.draftOffers) state.draftOffers = {};
             saveState();
             renderMonthSelect();
             render();
