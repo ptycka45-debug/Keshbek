@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cashback-navigator-v3';
+const CACHE_NAME = 'cashback-navigator-v4';
 const ASSETS = [
   './',
   './index.html',
